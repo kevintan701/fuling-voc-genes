@@ -4,7 +4,7 @@
 Usage:  python3 tools/build_site.py
 
 Conventions in the partials
-  {{中文||English}}      -> two <span>s; CSS shows one according to <html data-lang>
+  {{Chinese||English}}      -> two <span>s; CSS shows one according to <html data-lang>
   @@MOL_name@@           -> inline SVG skeletal formula from site/mols.py
   'zh||en' in JS strings and data-* attributes is split at runtime by T().
 """

@@ -1,85 +1,109 @@
-# 茯苓杀线虫挥发物的基因挖掘 / Fuling nematicidal VOC gene mining
+# Fuling VOC Genes
 
-> 工作名称，待定 · Working title, to be decided
-> 状态：前期商讨，尚未收到基因组数据 · Status: scoping, genome data not yet received
+Mining the genome of Fuling (*Wolfiporia hoelen*, syn. *Poria cocos*) for the
+genes behind its nematicidal volatiles.
 
-寻找茯苓（*Wolfiporia hoelen*）合成杀松材线虫挥发物的基因。
+**Project site:** https://kevintan701.github.io/fuling-voc-genes/ (bilingual, Chinese and English)
 
-Finding the genes by which Fuling (*Wolfiporia hoelen*) makes the volatiles that
-kill the pinewood nematode (*Bursaphelenchus xylophilus*).
+| | |
+| --- | --- |
+| Status | Scoping. The genome has been sequenced by the collaborating group and has not yet been handed over. |
+| Research plan | Draft 0.3, for discussion |
+| Working title | Provisional |
 
-## 网站 / The site
+## Background
 
-双语单页，四个视图：总览、研究计划、学习手册、文献。
-A bilingual single page with four views: overview, research plan, handbook, references.
+Pine wilt disease, caused by the pinewood nematode *Bursaphelenchus xylophilus*,
+is a major threat to pine forests. Li et al. (2026) showed that volatiles
+released by *W. hoelen* strain Xiangjing-28 kill 90% of second-stage juveniles
+within 72 hours, and identified five active compounds: four C8 volatiles
+(1-octen-3-ol, 3-octanol, 3-octanone, (Z)-5-octen-1-ol) and phenylacetaldehyde.
+The genes that produce these compounds in *W. hoelen* are unknown.
 
-- 本地打开 / Open locally: `docs/index.html`
-- GitHub Pages: Settings → Pages → Branch: *main*, folder: `/docs`
+This project asks which genes they are. The compounds point to scattered
+single-enzyme steps (fatty acid dioxygenases, lyases and reductases for the C8
+route; phenylalanine catabolism for phenylacetaldehyde) rather than to
+biosynthetic gene clusters, so the core method is targeted homology search,
+domain checks, phylogeny and comparative genomics, with expression evidence
+where available.
 
-构建 / Build:
+> Li S-N, Shen B-M, Yu J-X, Tan Y, Shen A-R, Liu L-N, Tan Z-M. Volatile organic
+> compounds from *Wolfiporia hoelen* exhibit nematicidal activity against
+> *Bursaphelenchus xylophilus*. *Plant Disease* (2026).
+> https://doi.org/10.1094/PDIS-09-25-2002-RE
+
+## What is in this repository
+
+| Path | Contents |
+| --- | --- |
+| `docs/` | The built project site, served by GitHub Pages. Do not edit by hand. |
+| `site/partials/` | Page source, concatenated in file-name order |
+| `site/mols.py` | Skeletal-formula generator for the molecule drawings |
+| `tools/build_site.py` | Site build script (Python standard library only) |
+| `code/` | Analysis code and locked environments; see [`code/README.md`](code/README.md) |
+| `code/bioassay/` | Dose-response (S1) and time-course (S2) models for the bioassay counts |
+| `code/tests/` | Test suite, including parameter-recovery tests on simulated data |
+| `data/templates/` | Template and column dictionary for raw bioassay counts |
+| `references/notes/` | Reading notes, one file per paper |
+
+Not in the repository: raw data, results, paper PDFs and unpublished material.
+
+## The site
+
+A single bilingual page with four views: overview, research plan, study
+handbook and references.
 
 ```bash
-python3 tools/build_site.py
+python3 tools/build_site.py     # rebuild docs/index.html after editing site/partials/
 ```
 
-只用标准库，无需安装任何依赖。改动 `site/partials/` 后必须重新构建。
-Standard library only, no dependencies. Rebuild after any change to `site/partials/`.
+Every factual statement on the site carries a source button that gives the full
+citation, the page or section it rests on, and how deeply that source was read:
 
-## 目录 / Layout
+- **Read in full**: checked against the PDF
+- **Relevant passages read**: methods and results read in the full text
+- **Abstract only**: details must be checked against the full text before formal citation
 
-| 路径 Path | 内容 Contents |
-|---|---|
-| `site/partials/` | 页面源文件，按文件名顺序拼接 · page source, concatenated in file-name order |
-| `site/mols.py` | 分子结构式生成 · skeletal formula generator |
-| `tools/build_site.py` | 构建脚本 · build script |
-| `docs/` | 构建产物，请勿手改 · build output, do not edit by hand |
-| `references/papers/` | 文献 PDF（不入库）· paper PDFs (gitignored) |
-| `references/notes/` | 阅读笔记 · reading notes |
-| `code/` | 分析代码 · analysis code |
-| `data/`, `results/` | 数据与结果（不入库）· data and results (gitignored) |
+All citation data are held in one place, the `SRC` object in
+`site/partials/90_script.html`, from which the reference list is generated.
 
-## 双语写法 / Writing bilingual text
+Visible strings are written `{{Chinese||English}}` in the page source and split
+into two spans at build time; the language toggle shows one of them.
 
-页面里每个可见字符串写成 `{{中文||English}}`，构建时拆成两个 `<span>`，由 CSS 按
-`<html data-lang>` 显示其中之一。JS 字符串和 `data-*` 属性里用 `'zh||en'`，运行时由
-`T()` 拆分。
+## The analysis code
 
-Each visible string is written `{{中文||English}}` and split at build time into two
-spans; CSS shows one according to `<html data-lang>`. In JS strings and `data-*`
-attributes write `'zh||en'`; `T()` splits them at runtime.
+Python is the main language; R serves a single cross-check script.
 
-## 引用与证据 / Citations and evidence
+```bash
+bash code/setup_env.sh                        # build the locked Python and R environments
+.venv/bin/python -m pytest code/tests -q      # run the tests
+```
 
-所有文献信息集中在 `site/partials/90_script.html` 的 `SRC` 对象里，文献表和待下载
-清单都由它生成。页面上每条事实性陈述都带一个出处按钮，点开显示完整引用、依据原文的
-哪一页、以及阅读深度。
+The bioassay models, their priors and the acceptance criteria were written down
+in [`code/README.md`](code/README.md) before any raw data were received. So far
+the code has been run on simulated data only, to confirm that known parameters
+are recovered. Simulated files are labelled `SIMULATED`, are never tracked, and
+are not results.
 
-All citation data lives in the `SRC` object in `site/partials/90_script.html`; the
-references table and the "still needed" list are generated from it. Every factual
-claim on the page carries a source button giving the full citation, the page or
-section it rests on, and how deeply that source was read.
+## Data and code policy
 
-阅读深度 / Reading depth:
+- Raw genome, transcriptome and bioassay data belong to the institution that
+  generated them and are not stored here.
+- Analysis code is versioned from the first day, with software versions pinned.
+- Analyses are labelled pre-specified or exploratory in their output.
 
-- **已读原文 / Read in full** — 对照过 `references/papers/` 里的 PDF
-- **已读相关段落 / Relevant passages read** — 读了 PubMed Central 全文中的相关方法和结果
-- **仅读摘要 / Abstract only** — 细节和数字正式引用前须核对全文
+## People
 
-## 参与方 / People
+Roles are proposals and remain to be agreed.
 
-分工为初步设想，待协商。 Roles below are proposals, to be agreed.
+- **Dr. Zhu-Ming Tan's research group**, Hunan Academy of Forestry, Changsha:
+  strains, culture, volatile measurement, nematode bioassays, genome sequencing
+- **Kevin Tan** ([@kevintan701](https://github.com/kevintan701)): computational
+  and statistical analysis, in a personal capacity
 
-- 谭著明博士团队（Dr. Zhu-Ming Tan's research group），湖南省林业科学院 — 菌株、培养、挥发物测定、杀线虫生测、基因组测序
-- 李赛男博士 — 2026 年论文第一作者
-- Kevin — 计算分析（以个人身份参与，使用个人时间与设备）
+## Licence
 
-分工、署名和数据公开时间见研究计划中的「分工」与「数据、代码与署名」两节。
-
-## 许可 / Licence
-
-文字与代码尚未选定许可证。页面中引用的四篇模板论文原图依 CC BY 4.0 使用，逐张标注
-出处。文献 PDF 不随库分发。
-
-No licence chosen yet for the text and code. Figures from the four template papers
-are used under CC BY 4.0 with per-figure attribution. Paper PDFs are not
+No licence has been chosen yet for the text and code; all rights are reserved
+until one is. Figures reproduced from the four template papers are used under
+CC BY 4.0 with per-figure attribution on the site. Paper PDFs are not
 redistributed.
