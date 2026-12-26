@@ -3,13 +3,20 @@
 Mining the genome of Fuling (*Wolfiporia hoelen*, syn. *Poria cocos*) for the
 genes behind its nematicidal volatiles.
 
-**Project site:** https://kevintan701.github.io/fuling-voc-genes/ (bilingual, Chinese and English)
+**Project site:** https://kevintan701.github.io/fuling-voc-genes/
 
-| | |
+## Status
+
+*Last updated 26 December 2026.*
+
+| Workstream | State |
 | --- | --- |
-| Status | Scoping. The genome has been sequenced by the collaborating group and has not yet been handed over. |
-| Research plan | Draft 0.3, for discussion |
-| Working title | Provisional |
+| Research plan | Draft 0.3, under discussion with the collaborating group |
+| Literature base | Template papers and pathway literature reviewed; each source's reading depth is recorded on the site |
+| Bioassay statistics (S1 dose-response, S2 time course) | Models pre-specified and implemented; verified on simulated data; awaiting raw counts |
+| Genome | Sequenced by the collaborating group (strain Xiangjing-28); not yet handed over |
+| Candidate-gene mining, phylogeny, comparative genomics | Not started; begins on receipt of the genome |
+| Transcriptome | Under discussion |
 
 ## Background
 
@@ -50,25 +57,14 @@ Not in the repository: raw data, results, paper PDFs and unpublished material.
 
 ## The site
 
-A single bilingual page with four views: overview, research plan, study
-handbook and references.
+One page with four views: overview, research plan, study handbook and
+references. Every factual statement carries a source button that gives the full
+citation, the page or section it rests on, and how deeply that source was read
+(in full, relevant passages, or abstract only).
 
 ```bash
 python3 tools/build_site.py     # rebuild docs/index.html after editing site/partials/
 ```
-
-Every factual statement on the site carries a source button that gives the full
-citation, the page or section it rests on, and how deeply that source was read:
-
-- **Read in full**: checked against the PDF
-- **Relevant passages read**: methods and results read in the full text
-- **Abstract only**: details must be checked against the full text before formal citation
-
-All citation data are held in one place, the `SRC` object in
-`site/partials/90_script.html`, from which the reference list is generated.
-
-Visible strings are written `{{Chinese||English}}` in the page source and split
-into two spans at build time; the language toggle shows one of them.
 
 ## The analysis code
 
