@@ -1,0 +1,11 @@
+# Direct dependencies for the bioassay analysis.
+# Pinned versions resolved into code/requirements.txt by:
+#   .venv/bin/pip install -r code/requirements.in && .venv/bin/pip freeze > code/requirements.txt
+bambi
+pymc
+arviz
+statsmodels
+pandas
+numpy
+matplotlib
+pytest

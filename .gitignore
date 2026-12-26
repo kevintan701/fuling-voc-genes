@@ -27,10 +27,13 @@ code/bioassay/simulated/*
 *SIMULATED*.nc
 *SIMULATED*.json
 
-# python / editor
+# python / R / editor
 __pycache__/
 *.pyc
 .venv/
+.pytest_cache/
+code/r/.bootstrap/
+code/r/.Rhistory
 .DS_Store
 .vscode/*
 !.vscode/settings.json
