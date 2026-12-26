@@ -1,0 +1,137 @@
+<style>
+.ptabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--ink);border-radius:6px 6px 0 0;overflow:hidden}
+.ptabs button{background:var(--panel);border:0;border-right:1px solid var(--line);padding:12px 14px;text-align:left;display:flex;flex-direction:column;gap:2px}
+.ptabs button:last-child{border-right:0}
+.ptabs button b{font:600 15px/1.4 var(--display)} .ptabs button>span{font-size:12.5px;color:var(--muted);line-height:1.4}
+.ptabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)} .ptabs button[aria-selected="true"]>span{color:inherit;opacity:.8}
+.paper{border:1px solid var(--ink);border-top:0;border-radius:0 0 6px 6px;background:var(--panel);padding:26px}
+.paper[hidden]{display:none}
+.paper .gist{font:600 20px/1.6 var(--display);margin:0 0 6px;max-width:34em}
+.paper .meta{font-size:13.5px;color:var(--muted);margin:0 0 20px}
+.paper h4{font:700 15px/1.5 var(--body);margin:24px 0 10px}
+.wf{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 4px;counter-reset:w}
+.wf li{counter-increment:w;position:relative;padding:6px 26px 6px 12px;margin:0;font-size:13.5px;line-height:1.5;background:var(--paper);border:1px solid var(--line);border-radius:4px}
+.wf li:last-child{padding-right:12px}
+.wf li::before{content:counter(w);font:500 11px var(--mono);color:var(--resin);margin-right:6px}
+.wf li:not(:last-child)::after{content:"";position:absolute;right:8px;top:50%;width:7px;height:7px;border-top:1.5px solid var(--muted);border-right:1.5px solid var(--muted);transform:translateY(-50%) rotate(45deg)}
+.wf li small{display:block;color:var(--muted);font:400 12px/1.4 var(--mono)}
+.facts{margin:0;padding:0;list-style:none;display:grid;gap:8px;max-width:46em} .facts li{padding-left:16px;position:relative;font-size:15px}
+.facts li::before{content:"";position:absolute;left:0;top:.85em;width:7px;height:1.5px;background:var(--ink)}
+.fig{margin:0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.fig button{display:block;width:100%;padding:14px;border:0;background:#fff;cursor:zoom-in}
+.fig img{display:block;margin:0 auto;max-height:420px}
+.fig figcaption{padding:12px 16px;font-size:14px;border-top:1px solid var(--line);background:var(--paper)}
+.fig figcaption b{display:block;margin-bottom:2px} .fig figcaption small{display:block;margin-top:8px;color:var(--muted);font-size:12.5px;line-height:1.6}
+.figs{display:grid;gap:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 28px} .two ul{margin:0;padding-left:1.2em;font-size:15px} .two li{margin-bottom:6px}
+@media (max-width:760px){.ptabs{grid-template-columns:1fr 1fr}.ptabs button:nth-child(2){border-right:0}.ptabs button:nth-child(-n+2){border-bottom:1px solid var(--line)}.paper{padding:16px}.two{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="handbook-papers">
+<h2>{{四篇模板论文||Four template papers}}</h2>
+<p class="sub">{{每篇按同样的顺序拆解：一句话说清它做了什么，分析流程，带页码的关键结果，原图和读图方法，最后是哪些能搬到茯苓上。四篇的方法和主要结果都对照过 PDF。||Each paper is taken apart in the same order: one sentence on what it did, its workflow, key results with page numbers, original figures with a reading guide, and what transfers to Fuling. Methods and main results of all four were checked against the PDFs.}}</p>
+<div class="ptabs" role="tablist" aria-label="Papers">
+<button role="tab" data-paper="lee" aria-selected="true"><b>Lee 2018</b><span>{{球孢白僵菌：菌株间比较||Beauveria bassiana: strain comparison}}</span></button>
+<button role="tab" data-paper="alt" aria-selected="false"><b>Altimira 2022</b><span>{{假球孢白僵菌：基因组加代谢物||B. pseudobassiana: genome plus metabolites}}</span></button>
+<button role="tab" data-paper="vig" aria-selected="false"><b>Vignolle 2020</b><span>{{木霉：自建挖掘流程||Trichoderma: a custom mining pipeline}}</span></button>
+<button role="tab" data-paper="sta" aria-selected="false"><b>Staats 2014</b><span>{{绿僵菌：分泌蛋白加转录组||Metarhizium: secretome plus RNA-seq}}</span></button>
+</div>
+
+<article class="paper" data-ppanel="lee">
+<p class="gist">{{给一株有商品化潜力的白僵菌测全基因组，用它与参考菌株的差异基因来解释两者表型的不同。||Sequence a commercially promising Beauveria strain and use its gene-level differences from a reference strain to explain their different phenotypes.}}</p>
+<p class="meta">Scientific Reports 8:12388 <span class="read pdf">{{已读原文||Read in full}}</span> <button class="src" data-s="lee2018" data-loc="全文||Whole paper">{{出处详情||Source details}}</button></p>
+<h4>{{分析流程||Workflow}}</h4>
+<ol class="wf"><li>{{PacBio 测序||PacBio sequencing}}</li><li>{{组装与纠错||Assembly, polishing}}<small>FALCON, Quiver</small></li><li>{{基因预测||Gene prediction}}<small>MAKER</small></li><li>{{功能注释||Annotation}}<small>blastx NR, KEGG</small></li><li>{{直系同源||Orthologues}}<small>OrthoMCL</small></li><li>{{共线性点图||Synteny dot plot}}<small>MUMmer</small></li><li>{{按一致性分组||Bin by identity}}</li><li>{{qPCR 与 Sanger 验证||qPCR, Sanger checks}}</li></ol>
+<h4>{{关键结果||Key results}}</h4>
+<ul class="facts">
+<li>{{基因组 36.4 Mb，39 条 contig，10,857 个蛋白编码基因。||Genome of 36.4 Mb in 39 contigs with 10,857 protein-coding genes.}} <button class="src" data-s="lee2018" data-loc="第 3 页，Whole genome sequencing 与 Annotation 两小节；图 2A||p. 3, Whole genome sequencing and Annotation; Fig. 2A">{{第 3 页||p. 3}}</button></li>
+<li>{{与另外四个虫生真菌共有 6,035 个直系同源基因，33 个只见于 JEF-007。||6,035 orthologues shared with four other entomopathogens; 33 found only in JEF-007.}} <button class="src" data-s="lee2018" data-loc="第 3 页；图 2B||p. 3; Fig. 2B">{{第 3 页||p. 3}}</button></li>
+<li>{{与参考株逐基因比较，一致性低于 80% 的只有 63 个，候选基因从这一小批里挑。||Gene by gene against the reference, only 63 fall below 80% identity; candidates are drawn from this small set.}} <button class="src" data-s="lee2018" data-loc="第 3 页，Comparative genetic analysis；图 3B 在第 4 页||p. 3, Comparative genetic analysis; Fig. 3B on p. 4">{{第 3 页||p. 3}}</button></li>
+<li>{{JEF-007 对黄粉虫毒力更高，但 hsp30 表达更低；45 °C 处理 30 分钟后萌发率 9%，参考株 34%。||JEF-007 is more virulent to mealworm but expresses less hsp30; after 30 min at 45 °C its germination is 9% against 34% for the reference.}} <button class="src" data-s="lee2018" data-loc="第 3 至 4 页；图 4B、图 5||pp. 3–4; Figs 4B and 5">{{第 3–4 页||pp. 3–4}}</button></li>
+</ul>
+<h4>{{原文配图（点击放大）||Original figure (select to enlarge)}}</h4>
+<div class="figs">
+<figure class="fig"><button data-zoom="assets/figures/lee-fig2.png" aria-label="Enlarge Lee 2018 Figure 2"><img src="assets/figures/lee-fig2.png" alt="Lee 2018 Figure 2: genome feature table for five entomopathogenic fungi and a Venn diagram of orthologous genes" loading="lazy"></button>
+<figcaption><b>{{图 2　基因组特征表与直系同源韦恩图||Fig. 2 Genome feature table and orthologue Venn diagram}}</b>{{左表逐项对照五个真菌的基因组指标。右图每个区域的数字是共有或特有的直系同源基因数，6,035 所在的区域是五者共有。同样的表和图可用于新菌株与已发表茯苓基因组的比较。||The table compares genome metrics of five fungi. Each region of the diagram gives the number of shared or unique orthologues; 6,035 is shared by all five. The same table and diagram suit a comparison of the new strain with published Fuling genomes.}}<small>Lee et al. 2018, Sci Rep 8:12388, Figure 2, p. 3. CC BY 4.0. {{仅裁剪未改动。||Cropped, otherwise unaltered.}}</small></figcaption></figure>
+</div>
+<h4>{{对茯苓课题的意义||What it means for Fuling}}</h4>
+<div class="two"><ul><li>{{可借用：基因组特征对照表、直系同源韦恩图。||Reuse: the feature table and the orthologue Venn diagram.}}</li><li>{{可借用：按序列一致性分箱，快速圈出菌株间的差异基因。||Reuse: binning by identity to isolate strain differences quickly.}}</li><li>{{可借用：先有表型差异，再找基因差异。若有高产和低产挥发物的菌株，可直接套用。||Reuse: phenotype difference first, gene difference second. Directly applicable if high- and low-volatile strains exist.}}</li></ul><ul><li>{{不适用：候选基因凭注释名称挑，没有化合物线索。||Does not transfer: candidates were picked by annotation name, with no compound lead.}}</li><li>{{留意：正文第 3 页把 N50 写成 3.1 kb，图 2A 的表里是 3.12 Mb，应以表为准。||Note: the text on p. 3 gives N50 as 3.1 kb; the table in Fig. 2A gives 3.12 Mb, which is the value to trust.}}</li><li>{{留意：期刊记录有一则 2021 年的更正声明，引用数字前请核对。||Note: the journal record carries a 2021 correction; check it before citing numbers.}}</li></ul></div>
+</article>
+
+<article class="paper" data-ppanel="alt" hidden>
+<p class="gist">{{基因组预测它能产什么，质谱检测它实际产了什么，生测检验产物能不能杀虫。三类证据互相印证。||The genome predicts what it can make, mass spectrometry shows what it does make, and a bioassay tests whether the products kill. Three kinds of evidence support each other.}}</p>
+<p class="meta">Journal of Fungi 8(3):253 <span class="read pdf">{{已读原文||Read in full}}</span> <button class="src" data-s="altimira2022" data-loc="全文||Whole paper">{{出处详情||Source details}}</button></p>
+<h4>{{分析流程||Workflow}}</h4>
+<ol class="wf"><li>Nanopore + Illumina</li><li>{{组装与打磨||Assembly, polishing}}<small>Canu, racon</small></li><li>{{基因预测||Gene prediction}}<small>Augustus …</small></li><li>{{功能注释||Annotation}}<small>Pfam, KEGG, CAZy</small></li><li>{{分泌蛋白||Secreted proteins}}<small>SignalP, WoLF PSORT</small></li><li>{{基因簇||Gene clusters}}<small>antiSMASH</small></li><li>{{定种||Species assignment}}<small>ANIb, dDDH</small></li><li>{{菌株间比较||Strain comparison}}<small>BSR</small></li><li>{{质谱检测代谢物||MS of metabolites}}</li><li>{{大蜡螟生测||Galleria bioassay}}</li></ol>
+<h4>{{关键结果||Key results}}</h4>
+<ul class="facts">
+<li>{{基因组 34.5 Mb，测序深度 60×，编码 8,469 个蛋白。||Genome of 34.5 Mb at 60× coverage encoding 8,469 proteins.}} <button class="src" data-s="altimira2022" data-loc="第 5 页，3.1 小节||p. 5, section 3.1">{{第 5 页||p. 5}}</button></li>
+<li>{{与同种菌株的 ANIb 为 96%、dDDH 为 70%，达到种的界限；与同属不同种的菌株 dDDH 骤降到 34–37%。||ANIb of 96% and dDDH of 70% with a conspecific strain meet the species boundary; dDDH drops to 34–37% for congeners of other species.}} <button class="src" data-s="altimira2022" data-loc="第 5 页 3.2 小节与第 6 页表 1。正文句子里两个数值的顺序写反了，以表 1 为准||p. 5 section 3.2 and p. 6 Table 1. The sentence in the text swaps the two values; Table 1 is correct">{{第 5–6 页||pp. 5–6}}</button></li>
+<li>{{预测到 25 个 NRPS 和 20 个 PKS，其中四个基因簇对应已知产物。||25 NRPS and 20 PKS predicted; four clusters match known products.}} <button class="src" data-s="altimira2022" data-loc="第 11 页，3.4 小节；图 5 在第 12 页||p. 11, section 3.4; Fig. 5 on p. 12">{{第 11 页||p. 11}}</button></li>
+<li>{{质谱检出了 beauveriolide 和卵孢菌素等预测产物，同时还有几十个峰无法鉴定。||MS detected predicted products such as beauveriolide and oosporein, and dozens of peaks stayed unidentified.}} <button class="src" data-s="altimira2022" data-loc="第 12 至 13 页，3.6 小节||pp. 12–13, section 3.6">{{第 12–13 页||pp. 12–13}}</button></li>
+<li>{{代谢物提取液注射大蜡螟幼虫，28 天死亡率 60–79%，对照 1%。||Metabolite extract injected into Galleria larvae gave 60–79% mortality at 28 days against 1% in controls.}} <button class="src" data-s="altimira2022" data-loc="第 13 页，3.7 小节；图 6||p. 13, section 3.7; Fig. 6">{{第 13 页||p. 13}}</button></li>
+</ul>
+<h4>{{原文配图（点击放大）||Original figures (select to enlarge)}}</h4>
+<div class="figs">
+<figure class="fig"><button data-zoom="assets/figures/altimira-fig4.png" aria-label="Enlarge Altimira 2022 Figure 4"><img src="assets/figures/altimira-fig4.png" alt="Altimira 2022 Figure 4: BSR heat maps of exoenzyme, NRPS, PKS and toxin genes across 28 strains" loading="lazy"></button>
+<figcaption><b>{{图 4　BSR 热图||Fig. 4 BSR heat maps}}</b>{{每一行是 RGM 2184 的一个基因，每一列是一个菌株。BSR 等于该基因比对到别的菌株的得分除以比对到自身的得分：黄色接近 1，几乎相同；蓝色接近 0，没有同源；高于 0.4 算有同源基因。把 DOX、裂解酶、FAD2、ARO10 等候选基因排成行，把各茯苓菌株和其他多孔菌排成列，就是一张同样的图。||Each row is one gene of RGM 2184, each column one strain. BSR is the score against another strain divided by the self score: yellow near 1 means nearly identical, blue near 0 means no homologue, above 0.4 counts as a homologue. Put DOX, lyase, FAD2 and ARO10 candidates in rows and Fuling strains and other Polyporales in columns for the same kind of figure.}}<small>Altimira et al. 2022, J. Fungi 8:253, Figure 4, p. 10. CC BY 4.0. {{仅裁剪未改动。BSR 的定义见原文第 3 页 2.4 小节。||Cropped, otherwise unaltered. BSR is defined on p. 3, section 2.4.}}</small></figcaption></figure>
+<figure class="fig"><button data-zoom="assets/figures/altimira-fig5.png" aria-label="Enlarge Altimira 2022 Figure 5"><img src="assets/figures/altimira-fig5.png" alt="Altimira 2022 Figure 5: arrangement of four biosynthetic gene clusters compared between two strains" loading="lazy"></button>
+<figcaption><b>{{图 5　基因簇的共线性比较||Fig. 5 Synteny of gene clusters}}</b>{{每个箭头是一个基因，颜色表示它在簇里的角色。上下两行是两个菌株，顺序和方向一致说明这个簇是保守的。茯苓候选基因的邻域可以画成这种图。||Each arrow is a gene, coloured by its role in the cluster. The two rows are two strains; matching order and direction show the cluster is conserved. Neighbourhoods of Fuling candidates can be drawn the same way.}}<small>Altimira et al. 2022, J. Fungi 8:253, Figure 5, p. 12. CC BY 4.0. {{仅裁剪未改动。||Cropped, otherwise unaltered.}}</small></figcaption></figure>
+</div>
+<h4>{{对茯苓课题的意义||What it means for Fuling}}</h4>
+<div class="two"><ul><li>{{可借用：整体设计。茯苓课题已有化合物和生测，缺的正是基因组这一块。||Reuse: the overall design. Fuling already has compounds and bioassays; the genome is the missing piece.}}</li><li>{{可借用：ANIb 和 dDDH，用来判断手里的菌株更接近东亚茯苓还是北美 <i>W. cocos</i>。||Reuse: ANIb and dDDH, to tell whether the strain is closer to East Asian Fuling or North American <i>W. cocos</i>.}}</li><li>{{可借用：BSR 热图。||Reuse: BSR heat maps.}}</li></ul><ul><li>{{不适用：目标是 NRPS 和 PKS 产物。||Does not transfer: the targets are NRPS and PKS products.}}</li><li>{{不适用：质谱走液相，检测非挥发物；茯苓的目标物要用气相。||Does not transfer: LC-MS detects non-volatiles; the Fuling targets need GC.}}</li></ul></div>
+</article>
+
+<article class="paper" data-ppanel="vig" hidden>
+<p class="gist">{{目标产物不在标准工具的识别范围内时，怎样自己搭一条挖掘流程，并一级一级压低假阳性。||When the target lies outside what standard tools detect, how to build a mining pipeline of your own and cut false positives stage by stage.}}</p>
+<p class="meta">BMC Genomics 21:258 <span class="read pdf">{{已读原文||Read in full}}</span> <button class="src" data-s="vignolle2020" data-loc="全文||Whole paper">{{出处详情||Source details}}</button></p>
+<h4>{{分析流程||Workflow}}</h4>
+<ol class="wf"><li>{{antiSMASH 挖已发表基因组||antiSMASH on published genomes}}<small>ClusterFinder</small></li><li>{{提取未分类基因||Extract unclassified genes}}</li><li>{{预测前体肽||Predict precursor peptides}}<small>RiPPMiner</small></li><li>{{比对去假阳性||Remove false positives}}<small>blastp</small></li><li>{{转录证据把关||Require transcription}}<small>RNA-seq, STAR</small></li><li>{{系统发育||Phylogeny}}<small>MEGA X</small></li><li>{{最终候选簇||Final clusters}}</li></ol>
+<h4>{{关键结果||Key results}}</h4>
+<ul class="facts">
+<li>{{当时的 antiSMASH 4.3 不搜真菌 RiPP；5.0 版在黄曲霉里只找回已知的 ustiloxin B 簇，木霉里一个也没报。||antiSMASH 4.3 did not search for fungal RiPPs; version 5.0 recovered only the known ustiloxin B cluster in A. flavus and none in Trichoderma.}} <button class="src" data-s="vignolle2020" data-loc="第 3 页，Results 第一小节||p. 3, first Results subsection">{{第 3 页||p. 3}}</button></li>
+<li>{{先拿已知阳性做测试：RiPPMiner 能认出已知的真菌前体肽，但会分错类，也有假阳性。||Known positives were tested first: RiPPMiner recognises a known fungal precursor but misclassifies it and adds false positives.}} <button class="src" data-s="vignolle2020" data-loc="第 5 页左栏||p. 5, left column">{{第 5 页||p. 5}}</button></li>
+<li>{{里氏木霉的漏斗：690 条查询序列，软件预测 108 条，经人工核对和 RNA-seq 过滤后剩 6 条。没有转录组的另外三个种各剩 92 到 222 条。||The T. reesei funnel: 690 queries, 108 predicted, 6 left after manual checks and RNA-seq. The three species without RNA-seq kept 92 to 222 each.}} <button class="src" data-s="vignolle2020" data-loc="第 5 页右栏与第 6 页表 2||p. 5 right column and p. 6 Table 2">{{第 5–6 页||pp. 5–6}}</button></li>
+<li>{{最终锁定 55 号簇：位于 19 号 scaffold，含 22 个预测基因和 2 个可能的假基因。||The final focus is cluster 55 on scaffold 19, with 22 predicted genes and 2 possible pseudogenes.}} <button class="src" data-s="vignolle2020" data-loc="第 8 页，图 6 及图注||p. 8, Fig. 6 and legend">{{第 8 页||p. 8}}</button></li>
+</ul>
+<h4>{{原文配图（点击放大）||Original figures (select to enlarge)}}</h4>
+<div class="figs">
+<figure class="fig"><button data-zoom="assets/figures/vignolle-fig3.png" aria-label="Enlarge Vignolle 2020 Figure 3"><img src="assets/figures/vignolle-fig3.png" alt="Vignolle 2020 Figure 3: seven-step pipeline for discovering RiPP precursor peptides" loading="lazy"></button>
+<figcaption><b>{{图 3　七步挖掘流程||Fig. 3 The seven-step pipeline}}</b>{{这张图就是整篇论文的方法。第 4、5 两步做的是同一件事：去掉假阳性。茯苓课题可以画一张结构相同的图，把第 3 步换成用已知酶序列做同源搜索。||This figure is the paper's method. Steps 4 and 5 do one thing: remove false positives. The Fuling project can draw a figure of the same shape with step 3 replaced by homology search using known enzymes.}}<small>Vignolle et al. 2020, BMC Genomics 21:258, Fig. 3, p. 5. CC BY 4.0. {{仅裁剪未改动。||Cropped, otherwise unaltered.}}</small></figcaption></figure>
+<figure class="fig"><button data-zoom="assets/figures/vignolle-fig6.png" aria-label="Enlarge Vignolle 2020 Figure 6"><img src="assets/figures/vignolle-fig6.png" alt="Vignolle 2020 Figure 6: gene arrangement of biosynthetic gene cluster 55 of Trichoderma reesei" loading="lazy"></button>
+<figcaption><b>{{图 6　55 号基因簇||Fig. 6 Cluster 55}}</b>{{红色箭头是预测的前体肽基因，绿色是生物合成基因，蓝色是转运相关基因。候选基因周围有哪些邻居，是判断它是否属于某条途径的线索。||The red arrow is the predicted precursor gene, green are biosynthetic genes, blue are transport genes. A candidate's neighbours are a clue to whether it belongs to a pathway.}}<small>Vignolle et al. 2020, BMC Genomics 21:258, Fig. 6, p. 8. CC BY 4.0. {{仅裁剪未改动。||Cropped, otherwise unaltered.}}</small></figcaption></figure>
+</div>
+<h4>{{对茯苓课题的意义||What it means for Fuling}}</h4>
+<div class="two"><ul><li>{{可借用：思路。茯苓的目标途径同样不在标准工具的规则库里。||Reuse: the reasoning. The Fuling target pathways are likewise outside the standard rule sets.}}</li><li>{{可借用：阳性对照先行。||Reuse: positive controls first.}}</li><li>{{可借用：逐级过滤，并报告每一级剩下多少。||Reuse: staged filtering with counts reported at each stage.}}</li><li>{{可借用：用转录证据把关。690 到 6 的差距说明了它的分量。||Reuse: transcription as a gate. The drop from 690 to 6 shows its weight.}}</li></ul><ul><li>{{不适用：RiPPMiner 等针对肽类的工具。||Does not transfer: peptide-specific tools such as RiPPMiner.}}</li><li>{{局限：全文是计算预测，没有化学验证。||Limit: computational prediction throughout, with no chemical validation.}}</li></ul></div>
+</article>
+
+<article class="paper" data-ppanel="sta" hidden>
+<p class="gist">{{用多个预测器层层过滤得到精炼的分泌蛋白组，再用侵染转录组看其中哪些基因真的在侵染时被调动。||Filter through several predictors to a refined secretome, then use infection RNA-seq to see which of those genes are actually mobilised.}}</p>
+<p class="meta">BMC Genomics 15:822 <span class="read pdf">{{已读原文||Read in full}}</span> <button class="src" data-s="staats2014" data-loc="全文||Whole paper">{{出处详情||Source details}}</button></p>
+<h4>{{分析流程||Workflow}}</h4>
+<ol class="wf"><li>{{454 测序与组装||454 sequencing, assembly}}<small>Newbler, Minimus2</small></li><li>{{基因注释||Annotation}}<small>AUGUSTUS</small></li><li>{{信号肽||Signal peptides}}<small>SignalP, TargetP</small></li><li>{{跨膜区与 GPI||TM regions, GPI}}<small>TMHMM, PredGPI</small></li><li>{{亚细胞定位||Localisation}}<small>WoLF PSORT</small></li><li>{{致病同源||Pathogenicity homologues}}<small>PHI-base</small></li><li>{{侵染转录组||Infection RNA-seq}}<small>TopHat, HTSeq, edgeR</small></li><li>{{系统发育基因组||Phylogenomics}}<small>OrthoMCL</small></li></ol>
+<h4>{{关键结果||Key results}}</h4>
+<ul class="facts">
+<li>{{基因组 38.5 Mb，10,817 个蛋白编码基因，其中 690 个为该菌株独有。||Genome of 38.5 Mb with 10,817 protein-coding genes, 690 of them unique to the strain.}} <button class="src" data-s="staats2014" data-loc="第 3 页，表 1 下方正文与图 1A||p. 3, text below Table 1 and Fig. 1A">{{第 3 页||p. 3}}</button></li>
+<li>{{精炼分泌蛋白组只占全蛋白组的 3.8%。同属的 <i>M. robertsii</i> 此前仅凭信号肽估计为 17.6%，按本文流程重算只有 3.7%。||The refined secretome is 3.8% of the proteome. For <i>M. robertsii</i> an earlier signal-peptide-only estimate was 17.6%; this pipeline gives 3.7%.}} <button class="src" data-s="staats2014" data-loc="第 5 页||p. 5">{{第 5 页||p. 5}}</button></li>
+<li>{{侵染早期上调 1,237 个、下调 1,062 个基因；后期上调 564 个、下调 644 个。阈值为 FDR ≤ 0.05 且变化两倍以上。||Early infection: 1,237 genes up and 1,062 down; later: 564 up and 644 down. Thresholds are FDR ≤ 0.05 and at least a two-fold change.}} <button class="src" data-s="staats2014" data-loc="第 9 页；图 4||p. 9; Fig. 4">{{第 9 页||p. 9}}</button></li>
+<li>{{每个条件两个生物学重复，每个重复是五个平板的混样。||Two biological replicates per condition, each a pool of five plates.}} <button class="src" data-s="staats2014" data-loc="第 14 页，Methods：Transcriptome analysis||p. 14, Methods: Transcriptome analysis">{{第 14 页||p. 14}}</button></li>
+</ul>
+<h4>{{原文配图（点击放大）||Original figure (select to enlarge)}}</h4>
+<div class="figs">
+<figure class="fig"><button data-zoom="assets/figures/staats-fig4.png" aria-label="Enlarge Staats 2014 Figure 4"><img src="assets/figures/staats-fig4.png" alt="Staats 2014 Figure 4: MA plots and log fold change histograms for two comparisons" loading="lazy"></button>
+<figcaption><b>{{图 4　差异表达结果||Fig. 4 Differential expression}}</b>{{左列是 MA 图：每个点是一个基因，横轴是平均表达量，纵轴是变化倍数的对数，红点是显著差异的基因，绿线标出两倍变化的界限。中列和右列是全蛋白组和分泌蛋白组里差异基因的变化倍数分布，括号里是下调和上调的基因数。||Left: MA plots, one point per gene, mean expression on x and log fold change on y; red points are significant and green lines mark two-fold change. Middle and right: distributions of fold change for the whole proteome and the secretome, with counts of down- and up-regulated genes in brackets.}}<small>Staats et al. 2014, BMC Genomics 15:822, Figure 4, p. 9. CC BY 4.0. {{仅裁剪未改动。||Cropped, otherwise unaltered.}}</small></figcaption></figure>
+</div>
+<h4>{{对茯苓课题的意义||What it means for Fuling}}</h4>
+<div class="two"><ul><li>{{可借用：多个工具取交集来压低假阳性。||Reuse: intersecting several tools to cut false positives.}}</li><li>{{可借用：差异表达的标准流程和阈值写法。||Reuse: the standard differential expression workflow and how thresholds are stated.}}</li><li>{{可借用：1:1 直系同源串联建物种树。||Reuse: a species tree from concatenated 1:1 orthologues.}}</li></ul><ul><li>{{不适用：分泌蛋白组和 PHI-base 针对的是致病蛋白。||Does not transfer: secretome prediction and PHI-base target pathogenicity proteins.}}</li><li>{{局限：两个重复偏少。||Limit: two replicates are few.}}</li></ul></div>
+</article>
+
+<h3>{{模板里已被替代的软件||Software in the templates that has been superseded}}</h3>
+<div class="tablewrap"><table>
+<tr><th>{{模板论文所用||Used in the templates}}</th><th>{{现在常用||Common now}}</th><th>{{用途||Purpose}}</th></tr>
+<tr><td>OrthoMCL</td><td>OrthoFinder</td><td>{{直系同源分组||Orthologue grouping}}</td></tr>
+<tr><td>TopHat</td><td>HISAT2, STAR</td><td>{{RNA-seq 比对||RNA-seq alignment}}</td></tr>
+<tr><td>MAKER</td><td>funannotate, BRAKER</td><td>{{真菌基因预测||Fungal gene prediction}}</td></tr>
+<tr><td>antiSMASH 4.3</td><td>{{当前版本的真菌模式||Current fungal version}}</td><td>{{基因簇预测||Cluster prediction}}</td></tr>
+<tr><td>454, PacBio RS II</td><td>PacBio HiFi, Nanopore, Hi-C</td><td>{{测序与组装||Sequencing and assembly}}</td></tr>
+</table></div>
+</section>

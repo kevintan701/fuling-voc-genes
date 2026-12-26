@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>茯苓 VOC 基因挖掘 | Fuling VOC gene mining</title>
+<meta name="description" content="中英双语的课题网站：怎样在茯苓（Wolfiporia hoelen）基因组里找出合成杀松材线虫挥发物的基因。包含总览、研究计划书、学习手册和文献清单四个视图，有分子结构式、培养皿示意动画、可点击的生物合成途径图、四篇模板论文的拆解与原图、分析流程清单和自测题，每条结论可点开查看原文出处。A bilingual research-plan and study site on mining the Fuling genome for nematicidal volatile biosynthesis genes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;900&family=Newsreader:ital,wght@1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{ /* 版式：顶部导航切换四个视图；总览页以深松绿页眉放六个分子结构式和培养皿示意；其余视图左侧目录、右侧正文。松脂琥珀只用于可点击的出处和当前选中项 */
+  --paper:#f5f6f2; --panel:#ffffff; --ink:#18211d; --muted:#56625c; --line:#d6dcd5;
+  --pine:#1f6049; --pine-soft:#e3eee8; --resin:#8f5a05; --resin-soft:#f8eed8;
+  --hero:#0f2f27; --hero-ink:#e9f0e8; --hero-muted:#a9c0b5; --hero-line:#2f5449;
+  --ev-strong:#1f6049; --ev-mid:#8f5a05; --ev-weak:#8a4f66;
+  --display:"Noto Serif SC","Songti SC","SimSun",Georgia,serif; --body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --latin:"Newsreader","Times New Roman",serif; --mono:"IBM Plex Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#101613;--panel:#18201c;--ink:#e3ebe5;--muted:#9eada4;--line:#2b3731;--pine:#6cc3a0;--pine-soft:#1c3229;--resin:#e2b04f;--resin-soft:#34290f;--hero:#0b241e;--ev-strong:#6cc3a0;--ev-mid:#e2b04f;--ev-weak:#dba3b8;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#101613;--panel:#18201c;--ink:#e3ebe5;--muted:#9eada4;--line:#2b3731;--pine:#6cc3a0;--pine-soft:#1c3229;--resin:#e2b04f;--resin-soft:#34290f;--hero:#0b241e;--ev-strong:#6cc3a0;--ev-mid:#e2b04f;--ev-weak:#dba3b8;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.85 var(--body)}
+html[data-lang="en"] body{line-height:1.7}
+.en{display:none} html[data-lang="en"] .zh{display:none} html[data-lang="en"] .en{display:revert}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.35;text-wrap:balance;margin:0}
+i,.sp{font-family:var(--latin);font-style:italic;font-size:1.06em}
+a{color:var(--pine);text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--resin);outline-offset:2px}
+code,.gene{font-family:var(--mono);font-size:.88em}
+img{max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.skip{position:absolute;left:-999px;top:0;background:var(--panel);padding:8px 14px;z-index:50}.skip:focus{left:8px;top:8px}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1160px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:20px;min-height:56px}
+.brand{font:900 17px/1.2 var(--display);color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand small{display:block;font:400 11.5px/1.3 var(--body);color:var(--muted)}
+.tabs{display:flex;gap:2px;margin-left:auto;overflow-x:auto}
+.tabs a{padding:17px 12px 15px;font-size:14.5px;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs a:hover{color:var(--ink)} .tabs a[aria-current="page"]{color:var(--ink);font-weight:700;border-color:var(--resin)}
+.langbtn{border:1px solid var(--muted);background:transparent;border-radius:4px;padding:5px 10px;min-height:34px;font:500 13px/1.4 var(--body);white-space:nowrap}
+.langbtn:hover{border-color:var(--resin);color:var(--resin)}
+.readbar{height:3px}.readbar span{display:block;height:100%;width:0;background:var(--resin)}
+@media (max-width:760px){.bar-in{flex-wrap:wrap;gap:6px 12px;padding-top:8px}.tabs{order:3;width:100%;margin:0}.tabs a{padding:10px 10px 8px}.langbtn{margin-left:auto}}
+
+.view[hidden]{display:none}
+.shell{display:grid;grid-template-columns:200px minmax(0,1fr);gap:48px;max-width:1160px;margin:0 auto;padding:36px 20px 96px}
+.shell>*{min-width:0}
+.rail{position:sticky;top:84px;align-self:start;font-size:14px;line-height:1.5}
+.rail ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.rail a{display:block;padding:5px 12px;border-left:2px solid var(--line);color:var(--muted);text-decoration:none}
+.rail a:hover{color:var(--ink)} .rail a.on{border-color:var(--resin);color:var(--ink);font-weight:500}
+.rail .legend{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;display:grid;gap:8px}
+.wide{max-width:1160px;margin:0 auto;padding:36px 20px 96px}
+.sec{margin-bottom:72px} .sec>h2{font-size:28px;font-weight:900;margin-bottom:6px}
+.sub{color:var(--muted);margin:0 0 22px;max-width:42em}
+.prose{max-width:42em} .prose p{margin:0 0 14px} .prose ul,.prose ol{margin:0 0 14px;padding-left:1.4em} .prose li{margin-bottom:6px}
+h3{font-size:19px;font-weight:600;margin:30px 0 10px}
+.doc-head{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:40px}
+.doc-head h1{font-size:clamp(28px,4vw,40px);font-weight:900}
+.doc-head p{margin:10px 0 0;color:var(--muted);max-width:44em}
+.stamp{display:inline-block;font:500 12px/1.7 var(--body);padding:0 8px;border:1px solid var(--resin);color:var(--resin);border-radius:3px;margin-right:8px}
+
+.src{display:inline-flex;align-items:center;gap:4px;font:500 12px/1.7 var(--body);padding:0 8px;margin:0 2px;border:1px solid var(--resin);border-radius:3px;background:var(--resin-soft);color:var(--resin);vertical-align:1px;white-space:nowrap}
+.src::before{content:"";width:6px;height:8px;border:1.5px solid currentColor;border-left-width:3px;border-radius:1px}
+.src:hover{background:var(--resin);color:var(--panel)}
+.read{display:inline-block;font:500 11.5px/1.7 var(--body);padding:0 7px;border-radius:3px;border:1px solid var(--muted);color:var(--muted);white-space:nowrap}
+.read.pdf{border-color:var(--pine);color:var(--panel);background:var(--pine)} .read.pmc{border-color:var(--pine);color:var(--pine)}
+.ev{display:inline-flex;align-items:center;gap:6px;font:500 12.5px/1.6 var(--body)} .ev::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.ev.strong{color:var(--ev-strong)} .ev.mid{color:var(--ev-mid)} .ev.weak{color:var(--ev-weak)}
+.note{border-left:3px solid var(--resin);background:var(--resin-soft);padding:12px 16px;margin:16px 0;max-width:44em;font-size:15px}
+.tablewrap{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.65;min-width:600px}
+th,td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)} tr:last-child td{border-bottom:0}
+th{font-weight:700;color:var(--muted);font-size:13px}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:860px){.shell{grid-template-columns:minmax(0,1fr);gap:20px}.rail{position:static}.rail ol{grid-template-columns:1fr 1fr}.rail .legend{display:none}}
+
+/* hero + molecules */
+.hero{background:var(--hero);color:var(--hero-ink);padding:52px 20px 44px}
+.hero-in{max-width:1160px;margin:0 auto}
+.hero h1{font-size:clamp(30px,5vw,50px);font-weight:900;letter-spacing:.01em;max-width:18em}
+.hero .lede{max-width:40em;margin:18px 0 0;color:var(--hero-muted);font-size:17px}
+.hero .lede b{color:var(--hero-ink);font-weight:500}
+.molrow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:34px}
+.moltile{display:flex;flex-direction:column;gap:6px;text-align:left;background:transparent;border:1px solid var(--hero-line);border-radius:6px;padding:12px 12px 10px;color:var(--hero-ink);text-decoration:none;transition:border-color .2s,background .2s}
+.moltile:hover{border-color:var(--hero-muted);background:rgba(255,255,255,.05)}
+.moltile .mol{height:74px;width:100%}
+.moltile strong{font:500 15px/1.4 var(--body)}
+.moltile small{font:400 12.5px/1.4 var(--latin);font-style:italic;color:var(--hero-muted)}
+.moltile em{font:400 12px/1.5 var(--body);font-style:normal;color:var(--hero-muted)}
+.moltile.off{opacity:.6}
+.mol .bond{stroke:currentColor;stroke-width:1.7;stroke-linecap:round;fill:none}
+.mol text{font:500 13px var(--mono);fill:currentColor}
+.molnote{margin:14px 0 0;font-size:13.5px;color:var(--hero-muted)}
+.hero .src{color:var(--hero-ink);border-color:var(--hero-muted);background:transparent}
+@media (max-width:900px){.molrow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:480px){.molrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">{{跳到正文||Skip to content}}</a>
+<div class="bar">
+<div class="bar-in">
+<a class="brand" href="#home">{{茯苓 VOC 基因挖掘||Fuling VOC gene mining}}<small>{{工作名称，待定||Working title, to be decided}}</small></a>
+<nav class="tabs" aria-label="Views">
+<a href="#home" data-view="home">{{总览||Overview}}</a>
+<a href="#plan" data-view="plan">{{研究计划||Research plan}}</a>
+<a href="#handbook" data-view="handbook">{{学习手册||Handbook}}</a>
+<a href="#refs" data-view="refs">{{文献||References}}</a>
+</nav>
+<button class="langbtn" id="langbtn" aria-label="Switch language / 切换语言">English</button>
+</div>
+<div class="readbar" aria-hidden="true"><span id="readbar"></span></div>
+</div>
+<main id="main">

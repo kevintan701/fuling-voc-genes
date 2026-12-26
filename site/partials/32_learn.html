@@ -1,0 +1,74 @@
+<style>
+.q{border-bottom:1px solid var(--line);max-width:46em} .q:first-of-type{border-top:1px solid var(--line)}
+.q summary{padding:14px 70px 14px 0;cursor:pointer;font-weight:500;list-style:none;position:relative;min-height:44px}
+.q summary::-webkit-details-marker{display:none}
+.q summary::after{content:attr(data-open);position:absolute;right:0;top:16px;font:400 12.5px/1.6 var(--body);color:var(--resin)} .q[open] summary::after{content:attr(data-close)}
+.q p{margin:0 0 16px;padding-right:30px;font-size:15px}
+.gsearch{display:block;width:100%;max-width:360px;font:inherit;padding:10px 12px;min-height:44px;border:1px solid var(--muted);border-radius:4px;background:var(--panel);color:var(--ink);margin-bottom:14px}
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin:0}
+.gloss div{padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}
+.gloss div[hidden]{display:none}
+.gloss dt{font-weight:700} .gloss dd{margin:0;color:var(--muted)}
+.gempty{color:var(--muted);font-size:14.5px}
+@media (max-width:700px){.gloss{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="handbook-stats">
+<h2>{{统计方法||Statistics}}</h2>
+<p class="sub">{{这个课题里有几处要靠统计方法给结论定可信度。||Several conclusions in this project get their credibility from statistics.}}</p>
+<div class="tablewrap"><table>
+<tr><th>{{环节||Stage}}</th><th>{{方法||Method}}</th><th>{{要点||What to watch}}</th></tr>
+<tr><td>{{差异表达||Differential expression}}</td><td>{{负二项广义线性模型（DESeq2、edgeR）||Negative binomial GLMs (DESeq2, edgeR)}}</td><td>{{离散度的经验贝叶斯收缩；FDR 校正；重复数决定检验效能。茯苓的同类研究用 |log2FC| > 0.5 且 p < 0.05，得到 1,718 个差异基因，阈值偏宽。||Empirical Bayes shrinkage of dispersion; FDR control; replicates set the power. A comparable Fuling study used |log2FC| > 0.5 and p < 0.05 and got 1,718 DEGs, a lenient threshold.}} <button class="src" data-s="liu2026" data-loc="Results：差异表达筛选标准与基因数||Results: selection criteria and DEG counts">Liu 2026</button></td></tr>
+<tr><td>{{表达量与挥发物含量的关联||Linking expression to volatile abundance}}</td><td>{{秩相关；先限定候选基因再检验||Rank correlation, tested within a pre-specified candidate set}}</td><td>{{全基因组范围内只看相关性会得到上千个基因。应先用同源搜索限定候选，再在候选内部做多重检验校正。||Genome-wide correlation alone returns about a thousand genes. Limit the candidates by homology first, then correct for multiple testing within that set.}} <button class="src" data-s="orban" data-loc="Results：Spearman ρ = 0.7 阈值下约 1000 个基因||Results: about 1000 genes at Spearman ρ = 0.7">Orban 2021</button></td></tr>
+<tr><td>{{富集分析||Enrichment}}</td><td>{{超几何检验或 Fisher 精确检验||Hypergeometric or Fisher's exact test}}</td><td>{{背景基因集的选取会改变结论||The choice of background set changes the answer}}</td></tr>
+<tr><td>{{系统发育||Phylogeny}}</td><td>{{最大似然建树，模型选择，自展检验||Maximum likelihood, model selection, bootstrap}}</td><td>{{自展支持率低的分支不能用来判断功能归属||Poorly supported branches cannot assign function}}</td></tr>
+<tr><td>{{基因家族扩张||Gene family expansion}}</td><td>{{CAFE 的出生-死亡模型||Birth-death models in CAFE}}</td><td>{{在物种树上检验拷贝数变化是否显著||Tests copy-number change along the species tree}}</td></tr>
+<tr><td>{{杀线虫生测||Nematode bioassays}}</td><td>{{probit 或 logistic 剂量-反应回归||Probit or logistic dose-response regression}}</td><td>{{估计 LC50 及置信区间；Abbott 公式校正对照死亡率；随时间的死亡数据可用生存分析||Estimate LC50 with confidence intervals; correct control mortality with Abbott's formula; use survival analysis for time-to-death data}}</td></tr>
+<tr><td>{{菌株定种||Species assignment}}</td><td>ANI, dDDH</td><td>{{种的界限通常取 ANI 95–96%、dDDH 70%||Species boundaries are usually ANI 95–96% and dDDH 70%}} <button class="src" data-s="altimira2022" data-loc="第 5 页，3.2 小节||p. 5, section 3.2">Altimira 2022</button></td></tr>
+</table></div>
+</section>
+
+<section class="sec" id="handbook-quiz">
+<h2>{{自测||Self-test}}</h2>
+<p class="sub">{{七个问题。答得出来，说明主线已经掌握。||Seven questions. If you can answer them, you have the main thread.}}</p>
+<details class="q"><summary data-open="▾" data-close="▴">{{为什么说 antiSMASH 很可能找不到合成 1-辛烯-3-醇的基因？||Why is antiSMASH unlikely to find the genes that make 1-octen-3-ol?}}</summary><p>{{antiSMASH 按规则识别成簇的次级代谢基因，如 NRPS、PKS、萜类。1-辛烯-3-醇由亚油酸经加氧酶和裂解酶生成，是分散的单个酶基因，不在规则库里。||antiSMASH detects clustered secondary-metabolite genes by rule, such as NRPS, PKS and terpene clusters. 1-Octen-3-ol comes from linoleic acid through an oxygenase and a lyase, scattered single genes with no rule.}} <button class="src" data-s="vignolle2020" data-loc="第 3 页||p. 3">Vignolle 2020</button></p></details>
+<details class="q"><summary data-open="▾" data-close="▴">{{用 Pfam 的脂氧合酶结构域去搜，能找全催化第一步的酶吗？||Will a search with the Pfam lipoxygenase domain find all enzymes for the first step?}}</summary><p>{{不能。灰盖鬼伞里起作用的是 DOX-P450 融合蛋白，用锰脂氧合酶作查询什么也搜不到。双孢蘑菇的 AbLOX 实际上与倍半萜合酶 Cop4 同源，基因组注释里找不到 LOX。所以要用这些蛋白的序列本身去搜。||No. In Coprinopsis the active enzyme is a DOX-P450 fusion, and a manganese lipoxygenase query finds nothing. AbLOX of Agaricus is in fact homologous to the sesquiterpene synthase Cop4, and annotation finds no LOX in that genome. Search with the protein sequences themselves.}} <button class="src" data-s="teshima2022" data-loc="Results：以 Mn-LOX 为查询无显著命中||Results: no substantial hit with Mn-LOX as query">Teshima 2022</button><button class="src" data-s="su2022" data-loc="2.1 小节与 Discussion||Section 2.1 and Discussion">Su 2022</button></p></details>
+<details class="q"><summary data-open="▾" data-close="▴">{{找到了茯苓里与 ARO10 同源的基因，能说它负责合成苯乙醛吗？||A Fuling homologue of ARO10 has been found. Does it make phenylacetaldehyde?}}</summary><p>{{不能。同源只说明它可能有类似的催化能力。同一家族还包括丙酮酸脱羧酶，需要建树区分；即使落在正确的分支，也要有表达数据和功能实验才能下结论。||Not yet. Homology shows only that it may have similar activity. The family includes pyruvate decarboxylase, so a tree is needed; even in the right clade, expression data and a functional test are required.}}</p></details>
+<details class="q"><summary data-open="▾" data-close="▴">{{为什么取样时要区分完整菌丝和受损伤的菌丝？||Why distinguish intact from wounded mycelium when sampling?}}</summary><p>{{灰盖鬼伞的完整菌丝几乎不产 1-辛烯-3-醇，损伤后 30 分钟内大量生成。如果茯苓也是这样，酶可能早已合成好，只等底物释放，那么基因表达量与挥发物产量未必同步。||Intact Coprinopsis mycelium makes almost no 1-octen-3-ol but forms it within 30 minutes of damage. If Fuling behaves the same way, the enzymes may already be present and waiting for substrate, so expression need not track volatile output.}} <button class="src" data-s="teshima2022" data-loc="Results，图 2A||Results, Fig. 2A">Teshima 2022</button></p></details>
+<details class="q"><summary data-open="▾" data-close="▴">{{木霉论文里，里氏木霉的候选前体肽从 690 条降到 6 条，靠的是什么？||In the Trichoderma paper, what took T. reesei candidates from 690 to 6?}}</summary><p>{{软件预测先筛到 108 条，再经 blastp 人工核对和 RNA-seq 比对，没有转录证据的一律当作假阳性丢弃。||Software prediction cut them to 108; manual blastp checks and RNA-seq mapping did the rest, discarding anything without transcription.}} <button class="src" data-s="vignolle2020" data-loc="第 5 至 6 页，表 2||pp. 5–6, Table 2">Vignolle 2020</button></p></details>
+<details class="q"><summary data-open="▾" data-close="▴">{{BSR 是怎么算的？多大算有同源基因？||How is BSR calculated, and what value counts as a homologue?}}</summary><p>{{一个基因比对到另一个基因组的 bit score，除以它比对到自身的 bit score，范围 0 到 1。高于 0.4 视为存在同源基因。||The bit score of a gene against another genome divided by its bit score against itself, from 0 to 1. Above 0.4 counts as a homologue.}} <button class="src" data-s="altimira2022" data-loc="第 3 页，2.4 小节末段||p. 3, end of section 2.4">Altimira 2022</button></p></details>
+<details class="q"><summary data-open="▾" data-close="▴">{{只看基因表达量与挥发物含量的相关性，够不够？||Is correlation between expression and volatile abundance enough?}}</summary><p>{{不够。茶树菇研究里，仅 1-辛烯-3-醇一项，相关系数 0.7 以上的基因就有约 1,000 个。相关不等于因果，要先用同源搜索限定候选。||No. In the Cyclocybe study about 1,000 genes passed a 0.7 threshold for 1-octen-3-ol alone. Correlation is not causation; homology must limit the candidates first.}} <button class="src" data-s="orban" data-loc="Results||Results">Orban 2021</button></p></details>
+</section>
+
+<section class="sec" id="handbook-glossary">
+<h2>{{术语检索||Glossary}}</h2>
+<label for="gq" class="sub" style="display:block;margin-bottom:8px">{{输入中文或英文筛选||Type to filter in Chinese or English}}</label>
+<input class="gsearch" id="gq" type="search" placeholder="BSR, N50, ortholog …" autocomplete="off">
+<dl class="gloss" id="gloss">
+<div><dt>VOC</dt><dd>{{挥发性有机物。常温下容易气化的小分子。||Volatile organic compound. A small molecule that readily evaporates at room temperature.}}</dd></div>
+<div><dt>SPME-GC-MS</dt><dd>{{用固相微萃取纤维吸附气相中的挥发物，再进气相色谱-质谱鉴定。||Volatiles are adsorbed from the headspace onto a solid-phase microextraction fibre, then identified by gas chromatography-mass spectrometry.}}</dd></div>
+<div><dt>J2</dt><dd>{{线虫的二龄幼虫，多数植物寄生线虫的侵染阶段。||Second-stage juvenile, the infective stage of most plant-parasitic nematodes.}}</dd></div>
+<div><dt>{{氧脂||Oxylipin}}</dt><dd>{{多不饱和脂肪酸被加氧后的产物，C8 挥发物是其中一类。||Products of oxygenated polyunsaturated fatty acids; the C8 volatiles are one class.}}</dd></div>
+<div><dt>{{Ehrlich 途径||Ehrlich pathway}}</dt><dd>{{氨基酸经转氨、脱羧、还原变成高级醇的降解途径。||Amino acid breakdown to higher alcohols by transamination, decarboxylation and reduction.}}</dd></div>
+<div><dt>BGC</dt><dd>{{生物合成基因簇：合成同一个次级代谢物的基因在染色体上相邻排列。||Biosynthetic gene cluster: genes for one secondary metabolite sitting side by side on a chromosome.}}</dd></div>
+<div><dt>NRPS / PKS / RiPP</dt><dd>{{非核糖体肽合成酶、聚酮合酶、核糖体合成后修饰肽，三大类次级代谢产物的核心机器。||Nonribosomal peptide synthetase, polyketide synthase, and ribosomally synthesised and post-translationally modified peptide: the core machinery of three major classes of secondary metabolites.}}</dd></div>
+<div><dt>antiSMASH</dt><dd>{{预测基因簇的标准软件，有专门的真菌模式。||The standard tool for predicting gene clusters, with a dedicated fungal version.}}</dd></div>
+<div><dt>N50</dt><dd>{{组装连续性指标：把 contig 从长到短累加，到达总长一半时那条 contig 的长度。||Assembly contiguity: add contigs from longest to shortest; N50 is the length of the contig that takes the sum past half the total.}}</dd></div>
+<div><dt>BUSCO</dt><dd>{{用一组应当单拷贝存在的保守基因评估组装和注释的完整度。||Completeness of an assembly or annotation judged by conserved genes expected in single copy.}}</dd></div>
+<div><dt>{{双核体||Dikaryon}}</dt><dd>{{每个细胞含两个遗传上不同的细胞核，担子菌菌丝的常见状态。||Each cell holds two genetically distinct nuclei; the usual state of basidiomycete mycelium.}}</dd></div>
+<div><dt>{{直系同源||Orthologue}}</dt><dd>{{因物种分化而分开的同源基因，通常功能相近。由基因复制产生的叫旁系同源。||Homologous genes separated by speciation, usually similar in function. Those arising by duplication are paralogues.}}</dd></div>
+<div><dt>{{结构域 / Pfam / HMM||Domain / Pfam / HMM}}</dt><dd>{{蛋白中独立折叠的功能单元。Pfam 用隐马尔可夫模型描述每个结构域家族，比 BLAST 更能找到远缘同源。||An independently folding functional unit of a protein. Pfam describes each domain family with a hidden Markov model, which finds remote homologues better than BLAST.}}</dd></div>
+<div><dt>{{E 值||E-value}}</dt><dd>{{在该数据库里随机得到同样好比对的期望次数，越小越可信。||The number of equally good matches expected by chance in the database; smaller is better.}}</dd></div>
+<div><dt>BSR</dt><dd>{{BLAST 得分比。比对到目标的得分除以比对到自身的得分。||BLAST score ratio: the score against a target divided by the self score.}}</dd></div>
+<div><dt>ANI / dDDH</dt><dd>{{平均核苷酸一致性和数字 DNA 杂交值，用于界定两个菌株是否同种。||Average nucleotide identity and digital DNA-DNA hybridisation, used to decide whether two strains are one species.}}</dd></div>
+<div><dt>{{共线性||Synteny}}</dt><dd>{{两个基因组中基因的排列顺序保持一致。||Conserved gene order between two genomes.}}</dd></div>
+<div><dt>{{分泌蛋白组||Secretome}}</dt><dd>{{预测会被分泌到胞外的全部蛋白。||All proteins predicted to be secreted from the cell.}}</dd></div>
+<div><dt>logFC / FDR</dt><dd>{{差异表达的对数倍数变化和错误发现率。||Log fold change and false discovery rate in differential expression.}}</dd></div>
+<div><dt>{{MA 图||MA plot}}</dt><dd>{{差异表达的散点图，横轴是平均表达量，纵轴是变化倍数。||Scatter plot of differential expression with mean expression on x and fold change on y.}}</dd></div>
+<div><dt>LC50 / LD50</dt><dd>{{使一半受试个体死亡的浓度或剂量。||The concentration or dose that kills half the test animals.}}</dd></div>
+<div><dt>CRediT</dt><dd>{{贡献者角色分类，论文中用来写明每位作者做了什么。||Contributor Roles Taxonomy, used in papers to state what each author did.}}</dd></div>
+</dl>
+<p class="gempty" id="gempty" hidden>{{没有匹配的术语，换一个关键词试试。||No matching term. Try another keyword.}}</p>
+</section>
+</div>
+</div>
+</div>

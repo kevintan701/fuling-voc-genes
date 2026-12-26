@@ -1,0 +1,24 @@
+# papers and the team's own unpublished documents are not ours to redistribute
+references/papers/*
+!references/papers/.gitkeep
+references/*.docx
+references/*.doc
+
+# earlier single-file version of the site, kept on disk only
+_superseded/
+
+# data and results
+data/*
+!data/.gitkeep
+results/*
+!results/.gitkeep
+!results/*.md
+!results/*.svg
+
+# python / editor
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+.vscode/*
+!.vscode/settings.json

@@ -1,0 +1,30 @@
+<style>
+.need{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:50em}
+.need li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:12px 16px;border:1px solid var(--line);border-left:3px solid var(--resin);border-radius:0 6px 6px 0;background:var(--panel);font-size:15px}
+.need li small{display:block;color:var(--muted);font-size:13.5px}
+.need a{white-space:nowrap}
+#reftable td:first-child{white-space:nowrap}
+</style>
+<div class="view" id="refs" data-v="refs" hidden>
+<div class="wide">
+<header class="doc-head">
+<h1>{{文献与核对||References and verification}}</h1>
+<p>{{全部引用文献，各自的阅读方式和书目核对状态。点文献名查看完整引用、阅读说明和原文链接。||Every source cited, how each was read, and whether its bibliographic record was verified. Select a name for the full citation, reading note and link.}}</p>
+</header>
+
+<section class="sec" id="refs-need">
+<h2>{{还需要的全文||Full texts still needed}}</h2>
+<p class="sub">{{下载后放进 <code>references/papers/</code>，以引用键命名（例如 <code>tan2025.pdf</code>）。另外，Li 2026 的补充材料（图 S1 至 S3）也值得放进来。||Put PDFs in <code>references/papers/</code>, named by citation key (for example <code>tan2025.pdf</code>). The supplementary material of Li 2026 (Figs S1–S3) is also worth adding.}}</p>
+<ul class="need" id="needlist"></ul>
+</section>
+
+<section class="sec" id="refs-all">
+<h2>{{全部文献||All sources}}</h2>
+<p class="sub"><span class="read pdf">{{已读原文||Read in full}}</span> {{对照过文件夹里的 PDF。||checked against the PDF in the project folder.}} <span class="read pmc">{{已读相关段落||Relevant passages read}}</span> {{读了全文（PubMed Central 或 PDF）中与本课题有关的方法和结果。||methods and results relevant here were read in the full text (PubMed Central or PDF).}} <span class="read">{{仅读摘要||Abstract only}}</span> {{细节和数字在正式引用前应对照全文。||details and numbers should be checked against the full text before formal citation.}}</p>
+<div class="tablewrap"><table id="reftable"></table></div>
+<div class="note">{{书目核对：标为“已核对”的条目，其 DOI、标题、作者和年份已与 Crossref 记录比对，未见撤稿标记。Lee 2018 有一则 2021 年的更正声明。Pfam 结构域编号是通用知识，使用前请在 InterPro 上核对。||Bibliographic check: for entries marked “Verified”, the DOI, title, authors and year were compared with the Crossref record and no retraction mark was found. Lee 2018 carries a 2021 correction. Pfam accessions are general knowledge; check them on InterPro before use.}}</div>
+<p class="sub">{{四篇模板论文的原图依据 CC BY 4.0 许可使用，逐张标注了出处。||Figures from the four template papers are used under CC BY 4.0, each with attribution.}}</p>
+</section>
+</div>
+</div>
+</main>

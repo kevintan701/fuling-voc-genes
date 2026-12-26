@@ -1,0 +1,255 @@
+<style>
+.hyp{display:grid;gap:10px;margin:0;padding:0;list-style:none;max-width:46em}
+.hyp li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+.hyp b{font:500 14px/1.9 var(--mono);color:var(--resin)}
+.aims{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.aim{border:1px solid var(--line);border-top:3px solid var(--pine);border-radius:0 0 6px 6px;background:var(--panel);padding:16px 18px}
+.aim.opt{border-top-color:var(--muted)}
+.aim h3{margin:0 0 6px;font-size:18px} .aim p{margin:0 0 8px;font-size:15px} .aim small{display:block;color:var(--muted);font-size:13.5px;line-height:1.6}
+.pbar{display:flex;align-items:center;gap:14px;margin-bottom:14px;font-size:14px;color:var(--muted)}
+.pbar div{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden;max-width:320px} .pbar div span{display:block;height:100%;width:0;background:var(--pine);transition:width .3s}
+.step{border:1px solid var(--line);border-radius:6px;background:var(--panel);margin-bottom:8px}
+.step[open]{border-color:var(--ink)}
+.step summary{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 18px;cursor:pointer;list-style:none}
+.step summary::-webkit-details-marker{display:none}
+.step summary .n{font:500 14px var(--mono);color:var(--resin)}
+.step summary b{font:600 17px/1.4 var(--display)} .step summary small{display:block;font-size:13.5px;color:var(--muted);font-weight:400}
+.step summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s;grid-column:3}
+.step[open] summary::after{transform:rotate(-135deg)}
+.core-tag{font:500 11.5px/1.7 var(--body);margin-left:10px;padding:0 7px;border-radius:3px;background:var(--resin);color:var(--panel);vertical-align:2px;white-space:nowrap}
+.step .body{padding:2px 18px 18px 64px;font-size:15px}
+.step dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:6px 14px;margin:0 0 12px} .step dt{color:var(--muted)} .step dd{margin:0}
+.step label{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);cursor:pointer;min-height:32px}
+.step input{width:18px;height:18px;accent-color:var(--pine)}
+.step.done summary b{text-decoration:line-through;text-decoration-color:var(--muted);text-decoration-thickness:1px}
+.gantt{display:grid;grid-template-columns:minmax(150px,220px) repeat(12,minmax(0,1fr));gap:6px 0;align-items:center;font-size:14px;min-width:640px;padding:14px 16px}
+.gantt .wk{font:400 11px var(--mono);color:var(--muted);text-align:center}
+.gantt .lab{grid-column:1;padding-right:12px}
+.gantt .bar{height:18px;border-radius:3px;background:var(--pine)}
+.gantt .bar.team{background:var(--resin)} .gantt .bar.opt{background:repeating-linear-gradient(135deg,var(--muted) 0 4px,transparent 4px 8px);border:1px solid var(--muted)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted);margin:8px 0 0}
+.key>span::before{content:"";display:inline-block;width:12px;height:10px;border-radius:2px;margin-right:6px;background:var(--pine)} .key>.t::before{background:var(--resin)} .key>.o::before{background:repeating-linear-gradient(135deg,var(--muted) 0 3px,transparent 3px 6px);border:1px solid var(--muted)}
+@media (max-width:640px){.aims{grid-template-columns:1fr}.step .body{padding-left:18px}.step dl{grid-template-columns:1fr;gap:0}.step dt{margin-top:8px}}
+</style>
+<div class="view" id="plan" data-v="plan" hidden>
+<div class="shell">
+<nav class="rail" aria-label="Plan contents"><ol>
+<li><a href="#plan-summary">{{摘要||Summary}}</a></li>
+<li><a href="#plan-questions">{{问题与假设||Questions}}</a></li>
+<li><a href="#plan-aims">{{研究目标||Aims}}</a></li>
+<li><a href="#plan-approach">{{技术路线||Approach}}</a></li>
+<li><a href="#plan-design">{{实验设计建议||Study design}}</a></li>
+<li><a href="#plan-stats">{{统计分析计划||Statistical plan}}</a></li>
+<li><a href="#plan-roles">{{分工||Roles}}</a></li>
+<li><a href="#plan-deliverables">{{交付物与时间||Deliverables}}</a></li>
+<li><a href="#plan-data">{{数据、代码与署名||Data and credit}}</a></li>
+<li><a href="#plan-risks">{{风险与对策||Risks}}</a></li>
+<li><a href="#plan-open">{{待决事项||Open decisions}}</a></li>
+</ol></nav>
+<div>
+<header class="doc-head">
+<h1>{{研究计划书||Research plan}}</h1>
+<p><span class="stamp">{{草案 0.2||Draft 0.2}}</span>{{供合作各方讨论，尚未定稿。2026 年 12 月 25 日。本版依据 Li 2026 全文更新，并新增统计分析计划。||For discussion among collaborators; not final. 25 December 2026. This version is updated from the full text of Li 2026 and adds a statistical analysis plan.}}</p>
+</header>
+
+<section class="sec" id="plan-summary">
+<h2>{{摘要||Summary}}</h2>
+<div class="prose">
+<p>{{松材线虫病严重危害松林。谭著明博士团队发现茯苓菌株湘靖 28 号的挥发物能在 72 小时内杀死 90% 的松材线虫二龄幼虫，并鉴定出五个有活性的化合物，其中苯乙醛效力最强，四个 C8 化合物含量最高。合成这些化合物的基因目前未知。||Pine wilt disease is a serious threat to pine forests. Dr. Zhu-Ming Tan's research group found that volatiles of Fuling strain Xiangjing-28 kill 90% of pinewood nematode juveniles within 72 hours and identified five active compounds; phenylacetaldehyde is the most potent and the four C8 compounds the most abundant. The genes that make these compounds are unknown.}} <button class="src" data-s="li2026" data-loc="第 2 页菌株；第 4 至 5 页表 1、表 3 与 LC50||p. 2 strain; pp. 4–5 Tables 1 and 3 and LC50 values">Li 2026</button></p>
+<p>{{本计划利用新测得的茯苓全基因组，以已知的生物合成途径为线索，系统找出候选基因，并用比较基因组和转录组证据逐级筛选，最终交付一张按证据强弱排序的候选基因表，为后续功能验证和菌株改良提供靶点。||This plan uses the newly sequenced Fuling genome and known biosynthetic routes to find candidate genes systematically, narrows them with comparative genomics and expression evidence, and delivers a candidate table ranked by strength of evidence, giving targets for functional validation and strain improvement.}}</p>
+</div>
+</section>
+
+<section class="sec" id="plan-questions">
+<h2>{{科学问题与假设||Questions and hypotheses}}</h2>
+<p class="sub">{{三条可以被数据否定的假设。||Three hypotheses the data could refute.}}</p>
+<ol class="hyp">
+<li><b>H1</b><span>{{茯苓基因组含有脂肪酸双加氧酶途径的基因（DOX 类、Cop4 类加氧酶、CYP61 样裂解酶），其拷贝落在已验证功能的担子菌分支内，并在菌丝中表达。||The Fuling genome carries genes of the fatty acid dioxygenase route (DOX-type, Cop4-type oxygenase, CYP61-like lyase) whose copies fall in basidiomycete clades with verified function and are expressed in mycelium.}} <button class="src" data-s="teshima2022" data-loc="Results 与图 3B：担子菌与子囊菌的 DOX-P450 蛋白分成两个进化枝||Results and Fig. 3B: basidiomycete and ascomycete DOX-P450 proteins form two separate clades">Teshima 2022</button><button class="src" data-s="su2022" data-loc="2.1 Bioinformatics Analysis 与讨论：AbLOX 与 Cop4 同源，AbHPL 具 P450 结构域||Section 2.1 and Discussion: AbLOX is a Cop4 homologue; AbHPL has a P450 domain">Su 2022</button></span></li>
+<li><b>H2</b><span>{{茯苓含有能生成苯乙醛的基因：Ehrlich 途径的苯丙酮酸脱羧酶，或者芳香族氨基酸脱羧酶加伯胺氧化酶。苯乙醛是效力最强的成分，这条假设与 H1 同等优先。||Fuling carries genes that can make phenylacetaldehyde: the Ehrlich-pathway phenylpyruvate decarboxylase, or an aromatic amino acid decarboxylase with a primary amine oxidase. Phenylacetaldehyde is the most potent component, so this hypothesis ranks equal with H1.}} <button class="src" data-s="vuralhan2003" data-loc="摘要||Abstract">Vuralhan 2003</button><button class="src" data-s="sun2021" data-loc="第 9357 页图 4；第 9359 页正文||p. 9357, Fig. 4; p. 9359, text">Sun 2021</button><button class="src" data-s="li2026" data-loc="第 4 至 5 页，LC50||pp. 4–5, LC50 values">Li 2026</button></span></li>
+<li><b>H3</b><span>{{在挥发物产量不同的条件或菌株之间，上述候选基因的表达量与对应挥发物的含量同向变化。||Across conditions or strains that differ in volatile output, expression of these candidates changes in the same direction as the amount of the corresponding volatile.}} <button class="src" data-s="sun2021" data-loc="摘要：香菇中 LOX 相关基因与 1-辛烯-3-醇等挥发物的关联||Abstract: a LOX-related gene linked to 1-octen-3-ol and other volatiles in shiitake">Sun 2021</button></span></li>
+</ol>
+</section>
+
+<section class="sec" id="plan-aims">
+<h2>{{研究目标||Aims}}</h2>
+<p class="sub">{{前三个目标只需要基因组和计算；第四个需要新的湿实验，列为可选。||The first three aims need only the genome and computation; the fourth needs new wet-lab work and is optional.}}</p>
+<div class="aims">
+<div class="aim"><h3>{{目标一：把基因组整理到可用||Aim 1: make the genome usable}}</h3><p>{{评估组装质量，完成基因预测和功能注释，确认菌株的分类位置。||Assess assembly quality, complete gene prediction and functional annotation, confirm the strain's taxonomic position.}}</p><small>{{做成的标准：BUSCO 完整度达到已发表茯苓基因组的水平；每个基因有结构域注释。||Done when: BUSCO completeness matches published Fuling genomes; every gene has domain annotation.}}</small></div>
+<div class="aim"><h3>{{目标二：找出候选基因||Aim 2: find the candidates}}</h3><p>{{antiSMASH 基线；以已知酶为查询的同源搜索；结构域核对；系统发育定位；跨菌株、跨物种比较。||antiSMASH baseline; homology search with known enzymes as queries; domain checks; phylogenetic placement; comparison across strains and species.}}</p><small>{{做成的标准：流程先在灰盖鬼伞或双孢蘑菇上找回已知基因；每个酶家族有一棵树和一张候选表。||Done when: the pipeline first recovers known genes in Coprinopsis or Agaricus; each enzyme family has a tree and a candidate table.}}</small></div>
+<div class="aim"><h3>{{目标三：用表达证据筛选||Aim 3: narrow with expression evidence}}</h3><p>{{复用公开的茯苓转录组；如团队新做转录组，参与设计并完成统计分析。||Reuse public Fuling transcriptomes; if the team generates new RNA-seq, take part in the design and carry out the statistics.}}</p><small>{{做成的标准：候选基因按证据强弱分成三级，每级不超过十个。||Done when: candidates are sorted into three evidence tiers of no more than ten genes each.}}</small></div>
+<div class="aim opt"><h3>{{目标四（可选）：功能验证||Aim 4 (optional): functional validation}}</h3><p>{{对最优先的一到三个候选做酵母异源表达或 CRISPR 敲除，测挥发物和杀线虫活性的变化。||Express the top one to three candidates in yeast or knock them out by CRISPR, then measure changes in volatiles and nematicidal activity.}}</p><small>{{需要湿实验合作方。长沙已有做过茯苓基因编辑和酵母验证的课题组。||Needs a wet-lab partner. A group in Changsha has done both Fuling genome editing and yeast validation.}} <button class="src" data-s="liu2026" data-loc="作者单位与方法||Affiliations and Methods">Liu 2026</button><button class="src" data-s="lee2020" data-loc="摘要：松茸 LOX-1 与 HPL 在酵母中表达后检出 1-辛烯-3-醇||Abstract: matsutake LOX-1 and HPL expressed in yeast yield 1-octen-3-ol">Lee 2020</button></small></div>
+</div>
+</section>
+
+<section class="sec" id="plan-approach">
+<h2>{{技术路线||Approach}}</h2>
+<p class="sub">{{七步，从清点数据到交出候选基因表。每一步标了它在模板论文中的出处。完成一步可以打勾，进度只保存在你自己的浏览器里。||Seven steps from data inventory to the candidate table. Each step shows where the template papers did the same thing. Tick a step when done; progress is kept only in your own browser.}}</p>
+<div class="pbar"><span id="pcount"></span><div><span id="pfill"></span></div></div>
+
+<details class="step" open><summary><span class="n">1</span><span><b>{{清点数据并评估组装质量||Inventory the data and assess the assembly}}</b><small>{{确认拿到的是什么，能不能直接用||Establish what was delivered and whether it is usable}}</small></span></summary><div class="body">
+<dl><dt>{{做什么||What}}</dt><dd>{{统计 contig 数、总长和 N50；用 BUSCO 的担子菌或多孔菌目谱系评估完整度；检查污染。茯苓菌丝通常是双核体，要留意组装是否混入两套单倍型。||Count contigs, total length and N50; assess completeness with the BUSCO Basidiomycota or Polyporales lineage; screen for contamination. Fuling mycelium is usually dikaryotic, so check whether two haplotypes are mixed in the assembly.}}</dd><dt>{{产出||Output}}</dt><dd>{{基因组特征表，与已发表茯苓基因组并列。||A genome feature table set beside published Fuling genomes.}}</dd><dt>{{模板出处||Template}}</dt><dd><button class="src" data-s="lee2018" data-loc="第 3 页，图 2A||p. 3, Fig. 2A">Lee 2018</button><button class="src" data-s="cao2021" data-loc="摘要：62 Mb，重复序列 44.2%||Abstract: 62 Mb, 44.2% repeats">Cao 2021</button></dd></dl>
+<label><input type="checkbox" id="st1">{{这一步已完成||Step done}}</label></div></details>
+
+<details class="step"><summary><span class="n">2</span><span><b>{{结构与功能注释||Structural and functional annotation}}</b><small>{{若测序公司已交付注释，核对后可跳过||Skip after checking if the provider already delivered annotation}}</small></span></summary><div class="body">
+<dl><dt>{{做什么||What}}</dt><dd>{{屏蔽重复序列，用 funannotate 或 BRAKER 预测基因，有 RNA-seq 就作为证据输入。功能注释用 InterProScan、eggNOG-mapper、KEGG 和 dbCAN。||Mask repeats, predict genes with funannotate or BRAKER using RNA-seq as evidence where available. Annotate function with InterProScan, eggNOG-mapper, KEGG and dbCAN.}}</dd><dt>{{产出||Output}}</dt><dd>{{蛋白序列文件和带结构域注释的基因表。||A protein FASTA and a gene table with domain annotation.}}</dd><dt>{{模板出处||Template}}</dt><dd><button class="src" data-s="lee2018" data-loc="第 10 页，Methods：De novo assembly||p. 10, Methods: De novo assembly">Lee 2018</button><button class="src" data-s="altimira2022" data-loc="第 3 页，2.2 Genome Annotation||p. 3, section 2.2 Genome Annotation">Altimira 2022</button></dd></dl>
+<label><input type="checkbox" id="st2">{{这一步已完成||Step done}}</label></div></details>
+
+<details class="step"><summary><span class="n">3</span><span><b>{{antiSMASH 基线||antiSMASH baseline}}</b><small>{{与模板保持可比，同时检验目标物是否在这些簇里||Stay comparable with the templates and test whether the targets sit in these clusters}}</small></span></summary><div class="body">
+<dl><dt>{{做什么||What}}</dt><dd>{{用当前版本的真菌模式跑一遍，结果与已报道的茯苓基因簇数目对照。||Run the current fungal version and compare the result with the cluster counts reported for Fuling.}}</dd><dt>{{产出||Output}}</dt><dd>{{基因簇清单。||A list of clusters.}}</dd><dt>{{模板出处||Template}}</dt><dd><button class="src" data-s="altimira2022" data-loc="第 3 页，2.2 小节末尾||p. 3, end of section 2.2">Altimira 2022</button><button class="src" data-s="vignolle2020" data-loc="第 10 页，Methods：Genome mining||p. 10, Methods: Genome mining">Vignolle 2020</button><button class="src" data-s="luo2020" data-loc="摘要||Abstract">Luo 2020</button></dd></dl>
+<label><input type="checkbox" id="st3">{{这一步已完成||Step done}}</label></div></details>
+
+<details class="step"><summary><span class="n">4</span><span><b>{{针对性同源搜索||Targeted homology search}}<span class="core-tag">{{核心步骤||Core step}}</span></b><small>{{用已知酶的序列去茯苓蛋白组里找||Search the Fuling proteome with sequences of known enzymes}}</small></span></summary><div class="body">
+<dl><dt>{{查询序列||Queries}}</dt><dd>{{构巢曲霉 PpoC（<span class="gene">AAT36614</span>）及由它找到的灰盖鬼伞 CcDOX1、CcDOX2；双孢蘑菇 AbLOX（<span class="gene">XP_006459300</span>）、AbHPL（<span class="gene">XP_006454582</span>）；松茸 LOX 和 HPL；鸡油菌去饱和酶和乙炔酶；酵母 ARO8、ARO9、ARO10。||A. nidulans PpoC (<span class="gene">AAT36614</span>) and the C. cinerea CcDOX1 and CcDOX2 it retrieves; A. bisporus AbLOX (<span class="gene">XP_006459300</span>) and AbHPL (<span class="gene">XP_006454582</span>); matsutake LOX and HPL; chanterelle desaturase and acetylenase; yeast ARO8, ARO9, ARO10.}} <button class="src" data-s="teshima2022" data-loc="Results：BLASTP 查询序列与命中的两个蛋白||Results: BLASTP query and the two proteins retrieved">Teshima 2022</button><button class="src" data-s="su2022" data-loc="2.1 Bioinformatics Analysis：各基因的 NCBI 登录号||Section 2.1 Bioinformatics Analysis: NCBI accessions">Su 2022</button></dd><dt>{{做什么||What}}</dt><dd>{{BLASTP 加 HMMER 搜索，核对命中蛋白的结构域是否完整，与已验证功能的序列一起用 MAFFT 比对、IQ-TREE 建树。||Search with BLASTP and HMMER, check that hits have complete domains, then align with MAFFT and build trees with IQ-TREE together with functionally verified sequences.}}</dd><dt>{{先做对照||Control first}}</dt><dd>{{在灰盖鬼伞或双孢蘑菇基因组上先跑一遍，确认能找回已知基因。||Run the pipeline on the Coprinopsis or Agaricus genome first and confirm it recovers the known genes.}}</dd><dt>{{模板出处||Template}}</dt><dd><button class="src" data-s="vignolle2020" data-loc="第 5 页，图 3 与正文||p. 5, Fig. 3 and text">Vignolle 2020</button><button class="src" data-s="altimira2022" data-loc="第 3 页，2.3 Phylogenetic Analysis||p. 3, section 2.3 Phylogenetic Analysis">Altimira 2022</button></dd></dl>
+<label><input type="checkbox" id="st4">{{这一步已完成||Step done}}</label></div></details>
+
+<details class="step"><summary><span class="n">5</span><span><b>{{比较基因组||Comparative genomics}}</b><small>{{候选基因在哪些菌株里有，哪些没有||Which strains have each candidate and which do not}}</small></span></summary><div class="body">
+<dl><dt>{{做什么||What}}</dt><dd>{{用 OrthoFinder 把新菌株与已发表的茯苓基因组、其他多孔菌目真菌放在一起，比较候选家族的拷贝数；用 ANI 确认菌株的分类位置；检查候选基因的邻近基因。||Use OrthoFinder to place the new strain with published Fuling genomes and other Polyporales, compare copy numbers of candidate families, confirm taxonomic position by ANI, and inspect the neighbours of each candidate.}}</dd><dt>{{产出||Output}}</dt><dd>{{候选基因有无的热图和邻域基因排列图。||A presence and absence heat map and gene-neighbourhood diagrams.}}</dd><dt>{{模板出处||Template}}</dt><dd><button class="src" data-s="altimira2022" data-loc="第 3 页 2.4 小节；图 4、图 5||p. 3 section 2.4; Figs 4 and 5">Altimira 2022</button><button class="src" data-s="staats2014" data-loc="第 14 至 15 页，Methods：Phylogenetic and phylogenomic analyses||pp. 14–15, Methods: Phylogenetic and phylogenomic analyses">Staats 2014</button></dd></dl>
+<label><input type="checkbox" id="st5">{{这一步已完成||Step done}}</label></div></details>
+
+<details class="step"><summary><span class="n">6</span><span><b>{{表达证据||Expression evidence}}</b><small>{{把几十个同源基因缩小到几个||Cut dozens of homologues down to a few}}</small></span></summary><div class="body">
+<dl><dt>{{做什么||What}}</dt><dd>{{先用公开的茯苓转录组看候选基因在菌丝中是否表达。若新做转录组，按下一节的设计取样，用 DESeq2 或 edgeR 分析。||First check in public Fuling transcriptomes whether candidates are expressed in mycelium. If new RNA-seq is generated, sample as in the next section and analyse with DESeq2 or edgeR.}}</dd><dt>{{产出||Output}}</dt><dd>{{候选基因的表达量表和差异表达结果。||Expression table and differential expression results for the candidates.}}</dd><dt>{{模板出处||Template}}</dt><dd><button class="src" data-s="staats2014" data-loc="第 14 页 Methods：Transcriptome analysis；第 9 页图 4||p. 14 Methods: Transcriptome analysis; p. 9 Fig. 4">Staats 2014</button><button class="src" data-s="vignolle2020" data-loc="第 11 页，Methods：Transcriptome analysis||p. 11, Methods: Transcriptome analysis">Vignolle 2020</button></dd></dl>
+<label><input type="checkbox" id="st6">{{这一步已完成||Step done}}</label></div></details>
+
+<details class="step"><summary><span class="n">7</span><span><b>{{汇总成证据分级的候选表||Assemble the evidence-tiered candidate table}}</b><small>{{交给团队的主要成果||The main product handed to the team}}</small></span></summary><div class="body">
+<dl><dt>{{做什么||What}}</dt><dd>{{每个候选基因列出同源对象和相似度、结构域、系统发育位置、拷贝数、表达情况和建议的验证实验。||For each candidate list its homologue and similarity, domains, phylogenetic position, copy number, expression and the proposed validation experiment.}}</dd><dt>{{模板出处||Template}}</dt><dd><button class="src" data-s="vignolle2020" data-loc="第 5 页，图 3||p. 5, Fig. 3">Vignolle 2020</button></dd></dl>
+<label><input type="checkbox" id="st7">{{这一步已完成||Step done}}</label></div></details>
+</section>
+
+<section class="sec" id="plan-design">
+<h2>{{实验设计建议||Study design suggestions}}</h2>
+<p class="sub">{{如果团队决定新做转录组，有四点值得在取样前定下来。||If the team decides to generate new RNA-seq, four points are worth settling before sampling.}}</p>
+<div class="tablewrap"><table>
+<tr><th>{{建议||Suggestion}}</th><th>{{依据||Why}}</th></tr>
+<tr><td>{{同时取完整菌丝和受损伤的菌丝||Sample both intact and wounded mycelium}}</td><td>{{灰盖鬼伞的完整菌丝几乎测不到 1-辛烯-3-醇，冻融损伤后 30 分钟内大量生成，同时出现 3-辛酮。茯苓的挥发物是否也由损伤触发，决定了取样时机。||Intact Coprinopsis mycelium makes almost no 1-octen-3-ol; within 30 minutes of freeze-thaw damage it forms in quantity, together with 3-octanone. Whether Fuling volatiles are also wound-triggered decides when to sample.}} <button class="src" data-s="teshima2022" data-loc="Results：1-Octen-3-ol formation in C. cinerea；图 2A||Results: 1-Octen-3-ol formation in C. cinerea; Fig. 2A">Teshima 2022</button></td></tr>
+<tr><td>{{每组至少三个生物学重复||At least three biological replicates per group}}</td><td>{{茯苓的同类研究用三个重复；绿僵菌模板只有两个，偏少。||A comparable Fuling study used three; the Metarhizium template used only two, which is thin.}} <button class="src" data-s="liu2026" data-loc="Methods：所有培养实验三个独立生物学重复||Methods: three independent biological replicates for all cultures">Liu 2026</button><button class="src" data-s="staats2014" data-loc="第 14 页||p. 14">Staats 2014</button></td></tr>
+<tr><td>{{同一份培养物既测挥发物又提 RNA||Measure volatiles and extract RNA from the same culture}}</td><td>{{这样才能把基因表达量和挥发物含量逐个样本对应起来。||Only then can expression and volatile amounts be matched sample by sample.}} <button class="src" data-s="liu2026" data-loc="Methods：同一重复培养物同时取菌丝与发酵液||Methods: mycelia and broth harvested from the same replicate cultures">Liu 2026</button></td></tr>
+<tr><td>{{事先写下候选基因名单和判定阈值||Write down the candidate list and thresholds in advance}}</td><td>{{茶树菇研究中，仅 1-辛烯-3-醇一项，相关系数 0.7 以上的基因就有约 1,000 个。只看相关性会淹没在假阳性里，必须先用同源搜索限定范围。||In the Cyclocybe study about 1,000 genes passed a correlation threshold of 0.7 for 1-octen-3-ol alone. Correlation by itself drowns in false positives; homology search must limit the field first.}} <button class="src" data-s="orban" data-loc="Results：Spearman ρ = 0.7 阈值下约 1000 个基因||Results: about 1000 genes at a Spearman ρ = 0.7 threshold">Orban 2021</button></td></tr>
+</table></div>
+</section>
+
+<section class="sec" id="plan-stats">
+<h2>{{统计分析计划||Statistical analysis plan}}</h2>
+<p class="sub">{{分析方承担的统计工作，共六项。前两项用团队已有的生测数据现在就能做，不必等基因组。每项写明用什么数据、什么方法、交付什么。||The statistical work the analysis lead takes on, in six parts. The first two use bioassay data the team already has and can start now, without waiting for the genome. Each part states its data, method and product.}}</p>
+<style>
+.sap{display:grid;gap:10px}
+.sap article{border:1px solid var(--line);border-left:3px solid var(--pine);border-radius:0 6px 6px 0;background:var(--panel);padding:16px 20px}
+.sap article.now{border-left-color:var(--resin)}
+.sap h3{margin:0 0 4px;font-size:18px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.sap .when{font:500 12px/1.7 var(--body);padding:0 8px;border-radius:3px;border:1px solid var(--muted);color:var(--muted)}
+.sap .now .when{border-color:var(--resin);color:var(--resin)}
+.sap dl{display:grid;grid-template-columns:5em minmax(0,1fr);gap:4px 14px;margin:8px 0 0;font-size:15px}
+.sap dt{color:var(--muted)} .sap dd{margin:0}
+@media (max-width:640px){.sap dl{grid-template-columns:1fr;gap:0}.sap dt{margin-top:8px}}
+</style>
+<div class="sap">
+<article class="now"><h3>{{S1 剂量反应的重新建模||S1 Re-modelling the dose-response data}}<span class="when">{{现在可做||Can start now}}</span></h3>
+<dl><dt>{{数据||Data}}</dt><dd>{{五个化合物触杀和熏蒸试验的原始计数：每个浓度、每孔的死亡数和总数，以及属于三次独立实验中的哪一次。||Raw counts from the contact and fumigation assays of the five compounds: dead and total per well at each concentration, and which of the three independent experiments each belongs to.}}</dd>
+<dt>{{现状||Current}}</dt><dd>{{论文用 SPSS 的 Probit 模块得到 LC50，用方差分析加 Tukey 检验比较处理。||The paper obtained LC50 values with the SPSS Probit module and compared treatments by ANOVA with Tukey's test.}} <button class="src" data-s="li2026" data-loc="第 3 页，Data analysis||p. 3, Data analysis">Li 2026</button></dd>
+<dt>{{方法||Method}}</dt><dd>{{二项广义线性混合模型或对数-logistic 模型，把独立实验作为随机效应，对照死亡率作为模型参数估计而不是事先扣除；检查过度离散；给出 LC50、LC90 的置信区间和化合物之间的相对效力比。||A binomial generalised linear mixed model or log-logistic model with independent experiment as a random effect and control mortality estimated as a model parameter instead of subtracted beforehand; check for overdispersion; report confidence intervals for LC50 and LC90 and relative potency ratios between compounds.}}</dd>
+<dt>{{交付||Product}}</dt><dd>{{一张带置信区间的效力表，一张五条曲线同轴的剂量反应图，可重跑的代码。回答的问题：苯乙醛比其他成分强十几倍，这个差距的不确定度有多大。||A potency table with confidence intervals, one dose-response figure with all five curves on common axes, and re-runnable code. The question answered: how uncertain is the ten-fold-plus advantage of phenylacetaldehyde.}}</dd></dl></article>
+
+<article class="now"><h3>{{S2 挥发物暴露的时间进程||S2 Time course under volatile exposure}}<span class="when">{{现在可做||Can start now}}</span></h3>
+<dl><dt>{{数据||Data}}</dt><dd>{{倒置共培养试验在 24、48、72 小时的逐皿计数（茯苓、灰葡萄孢、空白 PDA），线虫和卵各一套。||Per-dish counts from the inverted co-culture assay at 24, 48 and 72 hours (Fuling, Botrytis, blank PDA), for juveniles and for eggs.}} <button class="src" data-s="li2026" data-loc="第 2 页方法；第 4 页表 1、表 2||p. 2 Methods; p. 4 Tables 1 and 2">Li 2026</button></dd>
+<dt>{{方法||Method}}</dt><dd>{{同一皿在三个时间点重复计数，数据不独立。用带皿和实验随机效应的二项混合模型，或把死亡时间作为区间删失数据做生存分析，估计半数致死时间及其置信区间。||The same dish is counted at three times, so observations are not independent. Use a binomial mixed model with dish and experiment as random effects, or treat time to death as interval-censored survival data, and estimate the median lethal time with its confidence interval.}}</dd>
+<dt>{{交付||Product}}</dt><dd>{{半数致死时间的估计和一张时间进程图。||An estimate of median lethal time and a time-course figure.}}</dd></dl></article>
+
+<article><h3>{{S3 五个成分能否解释整体效果||S3 Do the five compounds explain the whole effect}}<span class="when">{{需要新实验||Needs new experiments}}</span></h3>
+<dl><dt>{{问题||Question}}</dt><dd>{{总览页的估算把苯乙醛算作熏蒸毒力的 79%，但那是用峰面积代替浓度算的。论文作者也指出可能存在未分离的活性成分和协同作用。||The estimate on the overview page attributes 79% of fumigant toxicity to phenylacetaldehyde, but it uses peak area in place of concentration. The paper's authors also note that unisolated actives and synergy may exist.}} <button class="src" data-s="li2026" data-loc="第 6 页，Discussion 倒数第二段||p. 6, Discussion, penultimate paragraph">Li 2026</button></dd>
+<dt>{{需要||Needs}}</dt><dd>{{用外标法定量培养皿顶空中各成分的浓度；按天然比例配制混合物做生测；再做逐一去掉某个成分的混合物。||Headspace concentrations of each compound in the culture dish, quantified with external standards; a bioassay of a mixture reconstituted at the natural ratio; and mixtures with each compound left out in turn.}}</dd>
+<dt>{{方法||Method}}</dt><dd>{{把实测的混合物效应与浓度加和模型、独立作用模型的预测相比较，判断是相加、协同还是拮抗。||Compare the observed mixture effect with predictions of the concentration addition and independent action models to decide between additivity, synergy and antagonism.}}</dd>
+<dt>{{交付||Product}}</dt><dd>{{各成分对总毒力的贡献及其不确定度。这直接决定哪条合成途径的基因最值得验证。||Each compound's contribution to total toxicity with its uncertainty. This decides which pathway's genes are most worth validating.}}</dd></dl></article>
+
+<article><h3>{{S4 系统发育与基因家族||S4 Phylogeny and gene families}}<span class="when">{{基因组到位后||After the genome arrives}}</span></h3>
+<dl><dt>{{方法||Method}}</dt><dd>{{最大似然建树，由软件按信息准则选替换模型，报告每个分支的自展支持率；只在支持率高的分支上判断功能归属。可用的基因组数目足够时，用出生-死亡模型检验候选家族的扩张。||Maximum likelihood trees with the substitution model chosen by information criterion and bootstrap support on every branch; functional assignment only on well-supported branches. Where enough genomes are available, test expansion of candidate families with a birth-death model.}}</dd>
+<dt>{{交付||Product}}</dt><dd>{{每个酶家族一棵标注了已验证序列的树，和一张拷贝数表。||One tree per enzyme family with verified sequences marked, and a copy-number table.}}</dd></dl></article>
+
+<article><h3>{{S5 转录组的设计与分析||S5 RNA-seq design and analysis}}<span class="when">{{如开展转录组||If RNA-seq is run}}</span></h3>
+<dl><dt>{{设计||Design}}</dt><dd>{{见上一节的四条建议。取样前写定对比组、重复数和候选基因名单。||See the four suggestions in the previous section. Fix the contrasts, replicate number and candidate list before sampling.}}</dd>
+<dt>{{主要分析||Primary}}</dt><dd>{{只检验事先列出的候选基因（预计几十个），用负二项模型，在候选集内部控制错误发现率。检验数目少，同样的重复数下检出能力高得多。||Test only the pre-listed candidates (a few dozen expected) with a negative binomial model, controlling the false discovery rate within that set. Fewer tests give far more power at the same replicate number.}}</dd>
+<dt>{{次要分析||Secondary}}</dt><dd>{{全基因组差异表达和表达量与挥发物含量的秩相关，明确标注为探索性结果。||Genome-wide differential expression and rank correlation of expression with volatile abundance, labelled as exploratory.}} <button class="src" data-s="orban" data-loc="Results：相关阈值 0.7 时约 1000 个基因||Results: about 1000 genes at a correlation threshold of 0.7">Orban 2021</button><button class="src" data-s="sun2021" data-loc="第 9352 页统计方法；第 9359 页：作者引用前人结果指出 LOX 基因表达与 1-辛烯-3-醇含量并不总是一致||p. 9352 statistics; p. 9359: citing earlier work, the authors note LOX expression does not always match 1-octen-3-ol content">Sun 2021</button></dd>
+<dt>{{交付||Product}}</dt><dd>{{候选基因的效应量、置信区间和校正后的 p 值；取样前提供一份基于模拟的检出能力估计。||Effect sizes, confidence intervals and adjusted p-values for the candidates; a simulation-based power estimate before sampling.}}</dd></dl></article>
+
+<article><h3>{{S6 证据整合与分级||S6 Integrating and tiering the evidence}}<span class="when">{{贯穿全程||Throughout}}</span></h3>
+<dl><dt>{{方法||Method}}</dt><dd>{{在看到表达数据之前写定评分规则：同源性、结构域完整性、系统发育位置、拷贝数、表达、与挥发物含量的关联、邻近基因，各占几分。按总分把候选分成三级。||Write the scoring rules before seeing expression data: points for homology, domain completeness, phylogenetic position, copy number, expression, association with volatile abundance and gene neighbourhood. Sort candidates into three tiers by total.}}</dd>
+<dt>{{交付||Product}}</dt><dd>{{证据分级的候选基因表，以及每个第一级候选对应的验证实验设计。线虫选择实验可参照柄孢霉的做法：野生型和突变体接种在平板两端，线虫放在中央，统计分布。||The evidence-tiered candidate table, and a validation design for each top-tier candidate. A worm choice assay can follow the Podospora approach: wild type and mutant inoculated at opposite edges of a plate, worms placed in the centre, distribution counted.}} <button class="src" data-s="ferrari2018" data-loc="第 2175 至 2176 页，方法 2.3 节；表 4||pp. 2175–2176, Methods section 2.3; Table 4">Ferrari 2018</button></dd></dl></article>
+</div>
+<div class="prose" style="margin-top:18px"><p>{{软件：R（drc、glmmTMB、emmeans、survival、DESeq2）和 Python。所有分析固定随机种子、锁定软件版本，代码和分析日志一并入库。哪些分析是事先指定的、哪些是探索性的，在结果中分别标注。||Software: R (drc, glmmTMB, emmeans, survival, DESeq2) and Python. Every analysis fixes its random seed and locks software versions; code and an analysis log go into the repository. Results state which analyses were pre-specified and which exploratory.}}</p></div>
+</section>
+
+<section class="sec" id="plan-roles">
+<h2>{{分工||Roles}}</h2>
+<div class="tablewrap"><table>
+<tr><th>{{工作||Work}}</th><th>{{谭著明博士团队||Dr. Tan's group}}</th><th>{{分析方（Kevin）||Analysis lead (Kevin)}}</th></tr>
+<tr><td>{{菌株、培养、挥发物测定、杀线虫生测||Strains, culture, volatile assays, nematode bioassays}}</td><td>{{负责||Leads}}</td><td>{{生测数据的统计建模（S1 至 S3）||Statistical modelling of bioassay data (S1 to S3)}}</td></tr>
+<tr><td>{{基因组测序与数据交接||Genome sequencing and data handoff}}</td><td>{{负责||Leads}}</td><td>{{核对数据完整性||Checks data integrity}}</td></tr>
+<tr><td>{{组装评估、注释、候选基因挖掘、比较基因组||Assembly assessment, annotation, candidate mining, comparative genomics}}</td><td>{{提供生物学判断||Gives biological judgment}}</td><td>{{负责||Leads}}</td></tr>
+<tr><td>{{转录组设计与分析||RNA-seq design and analysis}}</td><td>{{取样与测序||Sampling and sequencing}}</td><td>{{设计建议与统计分析||Design advice and statistics}}</td></tr>
+<tr><td>{{论文||Manuscript}}</td><td>{{总体统稿与生物学叙述||Overall drafting and the biological narrative}}</td><td>{{分析部分的方法、结果、图表和补充材料||Methods, results, figures and supplements for the analysis}}</td></tr>
+<tr><td>{{功能验证（可选）||Functional validation (optional)}}</td><td>{{负责，或联系合作课题组||Leads, or arranges a partner lab}}</td><td>{{提供候选基因与引物设计所需序列||Supplies candidates and sequences for primer design}}</td></tr>
+</table></div>
+</section>
+
+<section class="sec" id="plan-deliverables">
+<h2>{{交付物与时间||Deliverables and timeline}}</h2>
+<p class="sub">{{周数从收到基因组数据起算，是按每周约十小时投入作出的估计，不是承诺。||Weeks count from receipt of the genome data. They are estimates at about ten hours a week, not commitments.}}</p>
+<div class="tablewrap"><div class="gantt" role="img" aria-label="Timeline of eight deliverables across twelve weeks">
+<span></span><span class="wk">1</span><span class="wk">2</span><span class="wk">3</span><span class="wk">4</span><span class="wk">5</span><span class="wk">6</span><span class="wk">7</span><span class="wk">8</span><span class="wk">9</span><span class="wk">10</span><span class="wk">11</span><span class="wk">12</span>
+<span class="lab">{{D0 生测数据重新建模（S1、S2，收到原始计数即可开始）||D0 Bioassay re-modelling (S1, S2; starts on receipt of raw counts)}}</span><span class="bar opt" style="grid-column:2/4"></span>
+<span class="lab">{{D1 基因组质量与注释报告||D1 Genome quality and annotation report}}</span><span class="bar" style="grid-column:2/5"></span>
+<span class="lab">{{D2 antiSMASH 基线||D2 antiSMASH baseline}}</span><span class="bar" style="grid-column:4/6"></span>
+<span class="lab">{{D3 候选基因表与系统发育树||D3 Candidate table and trees}}</span><span class="bar" style="grid-column:5/9"></span>
+<span class="lab">{{D4 比较基因组图||D4 Comparative genomics figures}}</span><span class="bar" style="grid-column:7/10"></span>
+<span class="lab">{{D5 转录组取样（如开展）||D5 RNA-seq sampling (if run)}}</span><span class="bar team" style="grid-column:3/9"></span>
+<span class="lab">{{D6 方法与结果文字、代码库||D6 Methods and results text, code repository}}</span><span class="bar" style="grid-column:10/14"></span>
+<span class="lab">{{D7 转录组分析（数据到后三周）||D7 RNA-seq analysis (three weeks after data)}}</span><span class="bar opt" style="grid-column:11/14"></span>
+</div></div>
+<p class="key"><span>{{分析方||Analysis lead}}</span><span class="t">{{谭著明博士团队||Dr. Tan's group}}</span><span class="o">{{取决于对应数据何时到||Depends on when the data arrive}}</span></p>
+</section>
+
+<section class="sec" id="plan-data">
+<h2>{{数据、代码与署名||Data, code and credit}}</h2>
+<div class="prose">
+<ul>
+<li>{{基因组和转录组原始数据归测序方所在单位所有。数据是否可以存放在境外设备或云端，按该单位的规定办理。||Raw genome and transcriptome data belong to the institution that generated them. Whether they may be stored on devices or cloud services abroad follows that institution's rules.}}</li>
+<li>{{分析代码从第一天起放进版本库，记录软件版本和参数。代码库先设为私有，论文发表或各方同意后公开。||Analysis code goes into version control from day one with software versions and parameters recorded. The repository starts private and opens on publication or by agreement.}}</li>
+<li>{{本网站的公开版只包含已发表文献的整理和研究思路，不含未发表数据。公开前须经团队同意。||The public version of this site holds only a digest of published literature and the research approach, with no unpublished data. The team must agree before it goes public.}}</li>
+<li>{{署名依据实际贡献，在立项时商定，并在论文中按 CRediT 分类写明各人贡献。||Authorship follows actual contribution, is agreed at the outset, and is stated in the paper using CRediT roles.}} <button class="src" data-s="icmje" data-loc="Who Is an Author?：四条标准；建议在规划阶段确定||Who Is an Author?: four criteria; best settled when planning the work">ICMJE</button></li>
+</ul>
+</div>
+</section>
+
+<section class="sec" id="plan-risks">
+<h2>{{风险与对策||Risks and responses}}</h2>
+<div class="tablewrap"><table>
+<tr><th>{{风险||Risk}}</th><th>{{对策||Response}}</th></tr>
+<tr><td>{{组装破碎，或混入两套单倍型，基因拷贝数虚高||Fragmented assembly, or two haplotypes mixed in, inflating copy numbers}}</td><td>{{第 1 步先评估；必要时以已发表的染色体水平基因组为参照去冗余。||Assess in step 1; if needed, remove redundancy against the published chromosome-level genome.}} <button class="src" data-s="cao2021" data-loc="摘要||Abstract">Cao 2021</button></td></tr>
+<tr><td>{{候选家族成员太多，例如醇脱氢酶||Too many members in a candidate family, such as alcohol dehydrogenases}}</td><td>{{不靠同源性下结论，用表达证据和系统发育位置分级。||Draw no conclusion from homology alone; tier by expression and phylogenetic position.}}</td></tr>
+<tr><td>{{没有新的转录组||No new RNA-seq}}</td><td>{{用公开的茯苓转录组做最低限度的表达核对，候选表标注为“待表达验证”。||Use public Fuling transcriptomes for a minimal expression check and label the table as pending expression validation.}} <button class="src" data-s="luo2020" data-loc="摘要||Abstract">Luo 2020</button></td></tr>
+<tr><td>{{测序菌株与测挥发物的菌株不是同一株||The sequenced strain differs from the strain whose volatiles were measured}}</td><td>{{交接时确认；若不同，补测该菌株的挥发物。||Confirm at handoff; if different, measure volatiles of the sequenced strain.}}</td></tr>
+<tr><td>{{3-辛酮等物质的合成酶在任何真菌中都未确定||Enzymes for 3-octanone and related volatiles are not established in any fungus}}</td><td>{{这是难点也是创新点。只报告候选和证据，不作超出数据的断言。||A difficulty and an opportunity. Report candidates and evidence only, with no claim beyond the data.}} <button class="src" data-s="orban" data-loc="Background 与 Results：挥发性氧脂的合成酶多为推测||Background and Results: enzymes of volatile oxylipin formation are mostly presumed">Orban 2021</button></td></tr>
+<tr><td>{{物种命名不一致影响参考基因组的选择||Inconsistent species names affect the choice of reference}}</td><td>{{用 ANI 确认菌株与各参考基因组的关系，优先中国菌株。||Use ANI to relate the strain to each reference; prefer Chinese strains.}} <button class="src" data-s="wu2020" data-loc="摘要||Abstract">Wu 2020</button></td></tr>
+</table></div>
+</section>
+
+<section class="sec" id="plan-open">
+<h2>{{待决事项||Open decisions}}</h2>
+<p class="sub">{{需要向团队确认的事项，以及两项需要各方商定的事。读过 Li 2026 全文后，有几项已经有了部分答案。||Things to confirm with the team, and two for the parties to agree. After reading Li 2026 in full, several already have partial answers.}}</p>
+<div class="tablewrap"><table>
+<tr><th>{{要确认的问题||Question}}</th><th>{{为什么重要||Why it matters}}</th></tr>
+<tr><td>{{测序的是不是湘靖 28 号，即 2026 年论文里测挥发物的那一株||Whether the sequenced strain is Xiangjing-28, the one whose volatiles were measured in the 2026 paper}}</td><td>{{不是同一株，基因组里有的基因未必对应测到的物质||If not, genes in the genome may not correspond to the compounds measured}}</td></tr>
+<tr><td>{{测序平台和深度，有没有 Hi-C||Platform and depth; any Hi-C}}</td><td>{{决定组装的连续性和第 1 步的工作量||Sets assembly contiguity and the effort in step 1}}</td></tr>
+<tr><td>{{交付的是原始数据、组装结果，还是已注释的全套结果||Raw reads, an assembly, or a fully annotated genome}}</td><td>{{决定从第几步开始||Decides which step to start from}}</td></tr>
+<tr><td>{{测的是单核菌丝还是双核菌丝||Monokaryon or dikaryon}}</td><td>{{双核体会让基因拷贝数虚高||A dikaryon inflates copy numbers}}</td></tr>
+<tr><td>{{有没有转录组，或是否计划做||Any RNA-seq, existing or planned}}</td><td>{{没有的话第 6 步只能用公开数据||Without it step 6 relies on public data}}</td></tr>
+<tr><td>{{论文中 GC-MS 用的是取下的菌丝（已受损伤），生测用的是完整培养物。完整培养物的顶空里各成分的比例是否相同；什么条件下产量高、什么条件下低||The paper's GC-MS used harvested (hence damaged) mycelium, while the bioassay used intact cultures. Whether the headspace of an intact culture has the same proportions; conditions of high and low output}}</td><td>{{决定转录组的对比怎么设，也决定含量估算是否可靠||Decides the RNA-seq contrasts and whether the abundance estimate holds}}</td></tr>
+<tr><td>{{表 3 的六个峰合计占总峰面积 47.76%，其余峰是什么；是否检出 2-苯乙醇||The six peaks in Table 3 total 47.76% of peak area; what the rest are; whether 2-phenylethanol was detected}}</td><td>{{可能有未列出的活性成分；苯乙醇的有无提示苯乙醛走哪条途径||There may be unlisted actives; presence of phenylethanol hints at which route makes phenylacetaldehyde}}</td></tr>
+<tr><td>{{能否提供触杀、熏蒸和共培养试验的原始计数||Whether raw counts from the contact, fumigation and co-culture assays can be shared}}</td><td>{{统计分析计划的 S1、S2 现在就能开始||S1 and S2 of the statistical plan can then start now}}</td></tr>
+<tr><td>{{是否也关心非挥发性的杀线虫物质。2005 年报道的三炔二酸对松材线虫无效，但菌丝直接接触的杀伤远快于挥发物||Interest in non-volatile nematicides. The triacetylenic diacid reported in 2005 is inactive against the pinewood nematode, yet direct contact with mycelium kills far faster than volatiles do}}</td><td>{{可能还有未知的接触性活性成分||There may be unknown contact-active components}}</td></tr>
+<tr><td>{{目标是一篇基因组论文，还是为功能验证筛选候选||A genome paper, or a shortlist for functional validation}}</td><td>{{决定交付物的形式和深度||Sets the form and depth of deliverables}}</td></tr>
+<tr><td>{{项目名称||Project name}}</td><td>{{暂用“茯苓 VOC 基因挖掘”||“Fuling VOC gene mining” for now}}</td></tr>
+<tr><td>{{合作备忘录：分工、署名、数据与代码的公开时间||Collaboration memo: roles, authorship, when data and code open}}</td><td>{{已有一页草稿待各方确认||A one-page draft awaits confirmation}}</td></tr>
+</table></div>
+</section>
+</div>
+</div>
+</div>

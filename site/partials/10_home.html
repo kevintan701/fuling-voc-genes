@@ -1,0 +1,118 @@
+<style>
+.dish{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:36px;align-items:center}
+.dish canvas{width:100%;aspect-ratio:1;display:block;border-radius:50%;background:var(--panel);border:1px solid var(--line)}
+.dish h2{font-size:26px;font-weight:900;margin-bottom:8px}
+.dish p{margin:0 0 12px;max-width:34em}
+.dishctl{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:16px 0 10px}
+.dishctl button{border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;padding:8px 16px;min-height:40px}
+.dishctl input{flex:1;min-width:160px;accent-color:var(--resin)}
+.dishread{font:500 15px/1.5 var(--mono);font-variant-numeric:tabular-nums}
+.dish small{display:block;color:var(--muted);font-size:13px;line-height:1.6;max-width:38em}
+.status{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin:56px 0}
+.status div{padding:14px 18px 14px 0} .status dt{font-size:12.5px;color:var(--muted)} .status dd{margin:2px 0 0;font:600 16px/1.5 var(--display)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink);margin-bottom:28px}
+.three>div{padding:18px 22px 6px 0;border-right:1px solid var(--line);margin-right:22px} .three>div:last-child{border:0;margin:0}
+.three h3{margin:0 0 8px;font-size:18px} .three p{margin:0 0 12px;font-size:15px}
+.cover{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:6px;background:var(--panel);overflow:hidden}
+.cover>div{padding:18px 20px} .cover>div:first-child{border-right:1px dashed var(--line)}
+.cover h4{font:700 14px/1.5 var(--body);margin-bottom:10px} .cover p{font-size:13.5px;color:var(--muted);margin:10px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips>span{font:500 13px/1.8 var(--body);padding:0 10px;border-radius:3px;background:var(--pine-soft);color:var(--pine)}
+.cover>div:last-child .chips>span{background:var(--resin-soft);color:var(--resin)}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.doors a{display:block;border:1px solid var(--ink);border-radius:6px;padding:18px 20px;text-decoration:none;color:var(--ink);background:var(--panel);transition:box-shadow .2s}
+.doors a:hover{box-shadow:inset 0 -4px 0 var(--resin)}
+.doors b{display:block;font:900 20px/1.4 var(--display)} .doors a>span{font-size:14.5px;color:var(--muted)}
+@media (max-width:820px){.dish{grid-template-columns:1fr}.dish canvas{max-width:380px}.status{grid-template-columns:1fr 1fr}.three,.doors{grid-template-columns:1fr}.three>div{border-right:0;border-bottom:1px solid var(--line);margin:0;padding-right:0}.cover{grid-template-columns:1fr}.cover>div:first-child{border-right:0;border-bottom:1px dashed var(--line)}}
+</style>
+<div class="view" id="home" data-v="home">
+<header class="hero">
+<div class="hero-in">
+<h1>{{茯苓怎样用气味杀死松材线虫，是哪些基因在起作用||Which genes let Fuling kill the pinewood nematode with scent}}</h1>
+<p class="lede">{{谭著明博士团队已经鉴定出茯苓用来杀死松材线虫的挥发物。这个课题回答下一个问题：<b>拿到茯苓全基因组之后，怎样找出合成这些物质的基因。</b>||Dr. Zhu-Ming Tan's research group has identified the volatiles that Fuling uses against the pinewood nematode. This project takes the next step: <b>with the Fuling genome in hand, find the genes that make them.</b>}}</p>
+<div class="molrow">
+<a class="moltile" href="#handbook-pathways" data-pick="octenol">@@MOL_octenol@@<strong>{{1-辛烯-3-醇||1-Octen-3-ol}}</strong><small>1-octen-3-ol</small><em>{{有杀线虫活性||Nematicidal}}</em></a>
+<a class="moltile" href="#handbook-pathways" data-pick="octanone">@@MOL_octanone@@<strong>{{3-辛酮||3-Octanone}}</strong><small>3-octanone</small><em>{{有杀线虫活性||Nematicidal}}</em></a>
+<a class="moltile" href="#handbook-pathways" data-pick="octanone">@@MOL_octanol@@<strong>{{3-辛醇||3-Octanol}}</strong><small>3-octanol</small><em>{{有杀线虫活性||Nematicidal}}</em></a>
+<a class="moltile" href="#handbook-pathways" data-pick="z5">@@MOL_z5@@<strong>{{(Z)-5-辛烯-1-醇||(Z)-5-Octen-1-ol}}</strong><small>(Z)-5-octen-1-ol</small><em>{{有杀线虫活性||Nematicidal}}</em></a>
+<a class="moltile" href="#handbook-pathways" data-pick="paa">@@MOL_paa@@<strong>{{苯乙醛||Phenylacetaldehyde}}</strong><small>phenylacetaldehyde</small><em>{{有杀线虫活性||Nematicidal}}</em></a>
+<a class="moltile off" href="#handbook-pathways" data-pick="pgo">@@MOL_pgo@@<strong>{{苯乙二醛||Phenylglyoxal}}</strong><small>phenylglyoxal</small><em>{{未见活性||No activity found}}</em></a>
+</div>
+<p class="molnote">{{六个主要挥发物由 SPME-GC-MS 鉴定。点任意一个，查看它的合成途径和候选基因。||Six major volatiles identified by SPME-GC-MS. Select one to see its pathway and candidate genes.}} <button class="src" data-s="li2026" data-loc="摘要：六个化合物的名称与活性||Abstract: names and activity of the six compounds">Li 2026</button></p>
+</div>
+</header>
+
+<div class="wide">
+<section class="dish" aria-labelledby="dishTitle">
+<canvas id="dishCanvas" width="860" height="860" role="img" aria-label="Illustration of nematodes in a dish exposed to Fuling volatiles"></canvas>
+<div>
+<h2 id="dishTitle">{{一皿线虫，七十二小时||One dish of nematodes, seventy-two hours}}</h2>
+<p>{{茯苓菌落不接触线虫，只靠散发的气味。倒置共培养 24、48、72 小时后，松材线虫二龄幼虫的校正死亡率依次为 13%、40%、90%。对卵的作用很弱，24 小时孵化抑制约 6%。||The fungus never touches the worms; its scent alone is enough. In inverted co-culture, corrected mortality of second-stage juveniles reached 13%, 40% and 90% at 24, 48 and 72 hours. Eggs are barely affected, with about 6% hatching inhibition at 24 hours.}} <button class="src" data-s="li2026" data-loc="第 3 至 4 页，Results 第一小节；表 1、表 2||pp. 3–4, first Results subsection; Tables 1 and 2">Li 2026</button></p>
+<div class="dishctl">
+<button id="dishPlay">{{播放 72 小时||Play 72 hours}}</button>
+<input type="range" id="dishT" min="0" max="72" value="0" step="1" aria-label="Hours of exposure / 处理小时数">
+<span class="dishread" id="dishRead">0 h</span>
+</div>
+<small>{{示意动画，不是实验数据的直接呈现。24、48、72 小时三个时间点的死亡比例取自论文表 1，其间每条线虫停止活动的时刻是随机分配的。||An illustration, not a direct display of data. The dead fractions at 24, 48 and 72 hours follow Table 1 of the paper; between those points the moment each worm stops moving is assigned at random.}}</small>
+</div>
+</section>
+
+<dl class="status">
+<div><dt>{{当前阶段||Stage}}</dt><dd>{{前期商讨||Scoping}}</dd></div>
+<div><dt>{{基因组数据||Genome data}}</dt><dd>{{等待交接||Awaiting handoff}}</dd></div>
+<div><dt>{{研究计划书||Research plan}}</dt><dd>{{第 0.2 版草案||Draft v0.2}}</dd></div>
+<div><dt>{{最近更新||Last updated}}</dt><dd>2026-12-25</dd></div>
+</dl>
+
+<style>
+.pot td.bar{min-width:190px}
+.pot .b{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.pot .b i{display:block;height:12px;border-radius:2px;background:var(--pine);font-size:0}
+.pot .b.c i{background:var(--resin)}
+.pot tr.top td{font-weight:700}
+</style>
+<section class="sec" id="home-potency">
+<h2>{{含量最高的，不是杀伤力最大的||The most abundant is not the most lethal}}</h2>
+<p class="sub">{{论文全文给出了每个挥发物的相对含量和半致死浓度。把两者放在一起看，重点发生了变化。||The full paper gives each volatile's relative abundance and median lethal concentration. Put side by side, they shift the priorities.}}</p>
+<div class="tablewrap"><table class="pot">
+<tr><th>{{挥发物||Volatile}}</th><th>{{峰面积占比||Peak area}}</th><th>{{触杀 LC50（mg/L）||Contact LC50 (mg/L)}}</th><th>{{熏蒸 LC50（mg/L）||Fumigant LC50 (mg/L)}}</th><th>{{含量 ÷ 熏蒸 LC50 的占比||Share of abundance ÷ fumigant LC50}}</th></tr>
+<tr class="top"><td>{{苯乙醛||Phenylacetaldehyde}}</td><td class="num">5.15%</td><td class="num">18.71</td><td class="num">25.62</td><td class="bar"><span class="b c"><i style="width:79.4%"></i>79.4%</span></td></tr>
+<tr><td>{{1-辛烯-3-醇||1-Octen-3-ol}}</td><td class="num">16.86%</td><td class="num">340.38</td><td class="num">735.80</td><td class="bar"><span class="b"><i style="width:9%"></i>9.0%</span></td></tr>
+<tr><td>{{3-辛醇||3-Octanol}}</td><td class="num">14.52%</td><td class="num">218.11</td><td class="num">874.53</td><td class="bar"><span class="b"><i style="width:6.6%"></i>6.6%</span></td></tr>
+<tr><td>{{(Z)-5-辛烯-1-醇||(Z)-5-Octen-1-ol}}</td><td class="num">3.51%</td><td class="num">203.36</td><td class="num">394.53</td><td class="bar"><span class="b"><i style="width:3.5%"></i>3.5%</span></td></tr>
+<tr><td>{{3-辛酮||3-Octanone}}</td><td class="num">6.32%</td><td class="num">434.55</td><td class="num">1,664.25</td><td class="bar"><span class="b"><i style="width:1.5%"></i>1.5%</span></td></tr>
+<tr><td>{{苯乙二醛||Phenylglyoxal}}</td><td class="num">1.40%</td><td>{{无活性||Inactive}}</td><td>{{无活性||Inactive}}</td><td></td></tr>
+</table></div>
+<div class="prose">
+<p>{{四个 C8 挥发物合计占五个活性成分峰面积的 88.9%，但苯乙醛的效力比其次的化合物强 11 到 15 倍。用含量除以 LC50 粗略估算各成分对总毒力的贡献，苯乙醛在熏蒸条件下占 79%，触杀条件下占 65%。所以苯丙氨酸降解途径应与 C8 氧脂途径并列为第一优先，而不是放在其后。||The four C8 volatiles make up 88.9% of the peak area of the five actives, yet phenylacetaldehyde is 11 to 15 times more potent than the next compound. Dividing abundance by LC50 as a rough estimate of each compound's contribution to total toxicity, phenylacetaldehyde accounts for 79% under fumigation and 65% by contact. The phenylalanine breakdown route therefore ranks alongside the C8 oxylipin route as first priority, not behind it.}} <button class="src" data-s="li2026" data-loc="第 4 至 5 页：表 3 的峰面积占比；Results 中触杀与熏蒸 LC50||pp. 4–5: peak area percentages in Table 3; contact and fumigant LC50 values in Results">Li 2026</button></p>
+</div>
+<div class="note">{{最后一列是本项目的推算，不是论文的结论，有三处局限：峰面积占比不等于气相中的实际浓度；测定用的是取下的 1 mg 菌丝，在 60 °C 平衡后顶空取样，不同于生测时完整的培养物；并且假设各成分的毒性可以简单相加。六个峰合计只占总峰面积的 47.76%，其余成分是什么还需向团队确认。验证这个估算需要定量的顶空浓度和混合物实验，见研究计划的统计分析部分。||The last column is this project's own estimate, not a conclusion of the paper, with three limits: peak area share is not headspace concentration; the measurement used 1 mg of harvested mycelium sampled after equilibration at 60 °C, unlike the intact cultures of the bioassay; and it assumes toxicities simply add. The six peaks total only 47.76% of peak area, so what the rest is needs confirming with the team. Testing the estimate takes quantitative headspace concentrations and mixture experiments; see the statistical analysis section of the research plan.}}</div>
+</section>
+
+<section class="sec">
+<h2>{{三个判断||Three judgments}}</h2>
+<p class="sub">{{它们决定了整个分析怎么做。琥珀色标签可以点开，查看依据的文献和原文位置。||They shape the whole analysis. Select any amber tag to see the source and where in it the claim comes from.}}</p>
+<div class="three">
+<div><h3>{{目标物质已经明确||The target compounds are known}}</h3><p>{{六个主要挥发物里五个有触杀和熏蒸活性，其中苯乙醛最强，触杀 LC50 为 18.71 mg/L。它们是挥发性小分子，不是激素。||Five of the six major volatiles kill by contact and by fumigation; phenylacetaldehyde is the strongest, with a contact LC50 of 18.71 mg/L. They are small volatile molecules, not hormones.}} <button class="src" data-s="li2026" data-loc="第 4 页，Contact nematicidal activity 小节||p. 4, Contact nematicidal activity">Li 2026</button></p></div>
+<div><h3>{{从化合物反推基因||Work backwards from compound to gene}}</h3><p>{{C8 挥发物来自亚油酸的氧化裂解，苯乙醛来自苯丙氨酸降解。关键酶在别的真菌里已有序列，可以直接拿去茯苓基因组里找。||The C8 volatiles come from oxidative cleavage of linoleic acid; phenylacetaldehyde comes from phenylalanine breakdown. Key enzymes have known sequences in other fungi that can be used to search the Fuling genome.}} <button class="src" data-s="teshima2022" data-loc="Results：以构巢曲霉 PpoC 为查询序列在灰盖鬼伞基因组中找到 CcDOX1、CcDOX2||Results: A. nidulans PpoC used as BLASTP query to find CcDOX1 and CcDOX2 in the C. cinerea genome">Teshima 2022</button><button class="src" data-s="vuralhan2003" data-loc="摘要：ARO10 编码苯丙酮酸脱羧酶||Abstract: ARO10 encodes phenylpyruvate decarboxylase">Vuralhan 2003</button></p></div>
+<div><h3>{{基因组只给候选，不给证明||A genome gives candidates, not proof}}</h3><p>{{同源搜索列出候选基因。要说某个基因负责某个物质，还需要转录组和功能实验。茯苓已有 CRISPR/Cas9 编辑和酵母异源验证的先例。||Homology search yields candidates. Assigning a gene to a compound takes expression data and functional tests. Fuling already has precedents for CRISPR/Cas9 editing and for validation in yeast.}} <button class="src" data-s="crispr2022" data-loc="摘要||Abstract">Xie 2022</button><button class="src" data-s="liu2026" data-loc="摘要与方法：转录组加靶向代谢组锁定 CYP5035，酵母中验证||Abstract and Methods: transcriptome plus targeted metabolomics point to CYP5035, validated in yeast">Liu 2026</button></p></div>
+</div>
+<h3>{{为什么不能只照模板跑 antiSMASH||Why running antiSMASH alone is not enough}}</h3>
+<div class="prose"><p>{{四篇模板论文找的是成簇的次级代谢基因或分泌蛋白。本课题的目标途径由分散的单个酶基因组成，不在这类工具的规则库里。antiSMASH 仍应跑一遍作基线，核心工作是针对性的同源搜索。这是根据途径性质作出的推断，拿到数据后第一周就能验证。||The four template papers look for clustered secondary-metabolite genes or secreted proteins. The pathways targeted here consist of scattered single-enzyme genes that such tools have no rules for. antiSMASH should still be run as a baseline, but the core work is targeted homology search. This is an inference from the nature of the pathways and can be tested in the first week with data.}}</p></div>
+<div class="cover">
+<div><h4>{{antiSMASH 按规则识别的基因簇||Clusters antiSMASH detects by rule}}</h4><div class="chips"><span>NRPS</span><span>PKS</span><span>{{萜类||Terpene}}</span><span>RiPP</span><span>{{杂合簇||Hybrids}}</span></div><p>{{茯苓 CGMCC5.78 基因组已报道 5 个 NRPS-like、8 个 PKS、15 个萜类基因簇。||The Fuling CGMCC5.78 genome has 5 NRPS-like, 8 PKS and 15 terpene clusters reported.}} <button class="src" data-s="luo2020" data-loc="摘要：基因簇数目||Abstract: cluster counts">Luo 2020</button></p></div>
+<div><h4>{{本课题要找的酶||Enzymes this project looks for}}</h4><div class="chips"><span>{{脂肪酸双加氧酶||Fatty acid dioxygenase}}</span><span>{{氢过氧化物裂解酶||Hydroperoxide lyase}}</span><span>{{FAD2 去饱和酶||FAD2 desaturase}}</span><span>{{氨基转移酶||Aminotransferase}}</span><span>{{脱羧酶||Decarboxylase}}</span></div><p>{{木霉的例子是同一个道理：当时的 antiSMASH 4.3 没有真菌 RiPP 规则，作者只能自建流程。||The Trichoderma paper met the same problem: antiSMASH 4.3 had no fungal RiPP rules, so the authors built their own pipeline.}} <button class="src" data-s="vignolle2020" data-loc="第 3 页，Results 第一小节||p. 3, first Results subsection">Vignolle 2020</button></p></div>
+</div>
+</section>
+
+<section class="sec">
+<h2>{{从哪里读起||Where to start}}</h2>
+<p class="sub">{{三份材料，对应三种读者。||Three documents for three kinds of reader.}}</p>
+<div class="doors">
+<a href="#plan"><b>{{研究计划||Research plan}}</b><span>{{给合作方：目标、分工、交付物、时间表和待决事项。||For collaborators: aims, roles, deliverables, timeline and open decisions.}}</span></a>
+<a href="#handbook"><b>{{学习手册||Handbook}}</b><span>{{给想弄懂原理的人：途径图、四篇模板论文拆解、自测和术语。||For anyone learning the science: pathway maps, four template papers taken apart, a quiz and a glossary.}}</span></a>
+<a href="#refs"><b>{{文献||References}}</b><span>{{全部出处、阅读方式、核对状态，以及还需要下载的全文。||Every source, how it was read, its verification status, and the full texts still to obtain.}}</span></a>
+</div>
+</section>
+</div>
+</div>

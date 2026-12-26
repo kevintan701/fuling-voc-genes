@@ -1,0 +1,177 @@
+<style>
+dialog{border:0;padding:0;color:var(--ink);background:var(--panel)}
+dialog::backdrop{background:rgba(10,20,16,.55)}
+#drawer{margin:0 0 0 auto;height:100%;max-height:100%;width:min(460px,100%);border-left:1px solid var(--line);box-shadow:-12px 0 40px rgba(0,0,0,.18)}
+#drawer[open]{animation:slide .22s ease-out}
+@keyframes slide{from{transform:translateX(24px);opacity:0}}
+.dw{padding:26px 26px 32px;display:grid;gap:18px}
+.dw header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.dw h3{margin:0;font-size:22px;font-weight:900}
+.dw .x{border:1px solid var(--muted);background:transparent;border-radius:4px;padding:6px 14px;min-height:40px;font-size:14px}
+.dw h4{font:700 12.5px/1.6 var(--body);color:var(--muted);margin:0 0 4px}
+.dw p{margin:0;font-size:15px;line-height:1.75}
+.dw .locbox{border-left:3px solid var(--resin);background:var(--resin-soft);padding:10px 14px}
+.dw .open[hidden]{display:none}
+.dw .open{display:inline-block;padding:10px 16px;border-radius:4px;background:var(--ink);color:var(--paper);text-decoration:none;font-size:14.5px;justify-self:start}
+.dw .file{font-family:var(--mono);font-size:13px;word-break:break-all}
+#lightbox{max-width:96vw;max-height:94vh;background:#fff;border-radius:6px;overflow:auto}
+#lightbox img{display:block;max-width:none;width:min(1500px,180vw);cursor:zoom-out}
+#lightbox form{position:sticky;top:0;left:0;display:flex;justify-content:flex-end;padding:8px;background:rgba(255,255,255,.92)}
+#lightbox button{border:1px solid #777;background:#fff;color:#111;border-radius:4px;padding:6px 14px;min-height:40px}
+</style>
+<dialog id="drawer" aria-labelledby="dwTitle"><div class="dw">
+<header><h3 id="dwTitle"></h3><button class="x" id="dwClose">{{关闭||Close}}</button></header>
+<div><h4>{{完整引用||Full citation}}</h4><p id="dwCite"></p></div>
+<div id="dwLocWrap"><h4>{{这句话依据原文的哪里||Where in the source this comes from}}</h4><p class="locbox" id="dwLoc"></p></div>
+<div><h4>{{阅读方式||How it was read}}</h4><p><span class="read" id="dwBadge"></span> <span id="dwRead"></span></p></div>
+<div id="dwFileWrap"><h4>{{项目文件夹中的文件||File in the project folder}}</h4><p class="file" id="dwFile"></p></div>
+<a class="open" id="dwLink" target="_blank" rel="noopener">{{打开原文||Open the source}}</a>
+</div></dialog>
+<dialog id="lightbox" aria-label="Enlarged figure"><form method="dialog"><button>{{关闭||Close}}</button></form><img id="lbImg" alt=""></dialog>
+
+<script>
+/* ---------- data: single source of truth for citations ---------- */
+const P='references/papers/';
+const SRC={
+li2026:{t:'Li 2026',c:'Li S-N, Shen B-M, Yu J-X, Tan Y, Shen A-R, Liu L-N, Tan Z-M. Volatile organic compounds from Wolfiporia hoelen exhibit nematicidal activity against Bursaphelenchus xylophilus. Plant Disease 2026; 110(7): 2771–2777.',u:'https://doi.org/10.1094/PDIS-09-25-2002-RE',k:'pdf',v:1,get:'have',f:P+'li2026.pdf',use:'课题的起点：挥发物、相对含量与 LC50||The starting point: the volatiles, their relative abundance and LC50 values',n:'通读了 PDF 正文（录用稿版式，页码为稿内第 1 至 7 页）。补充图 S1 至 S3 未见。||Read the whole PDF (accepted-manuscript layout; page numbers are pp. 1–7 of that file). Supplementary Figs S1–S3 not seen.'},
+li2005:{t:'Li 2005',c:'Li G-H, Shen Y-M, Zhang K-Q. Nematicidal activity and chemical component of Poria cocos. The Journal of Microbiology 2005; 43(1): 17–20.',u:'https://koreascience.kr/article/JAKO200503018544206.page?lang=en',k:'pdf',v:0,get:'have',f:P+'li2005.pdf',use:'茯苓杀线虫活性的首次报道；三炔二酸对松材线虫无效||First report of nematicidal activity in Fuling; the triacetylenic diacid is inactive against the pinewood nematode',n:'通读了 PDF 全部四页（扫描件，逐页阅读）。无 DOI。||Read all four pages of the PDF (a scan, read page by page). No DOI.'},
+lee2018:{t:'Lee 2018',c:'Lee SJ, Lee MR, Kim S, Kim JC, Park SE, Li D, Shin TY, Nai Y-S, Kim JS. Genomic analysis of the insect-killing fungus Beauveria bassiana JEF-007 as a biopesticide. Scientific Reports 2018; 8: 12388.',u:'https://doi.org/10.1038/s41598-018-30856-1',k:'pdf',v:1,get:'have',f:P+'lee2018.pdf',use:'模板一||Template 1',n:'对照了 PDF 的摘要、结果（第 3 至 5 页）和方法（第 9 至 10 页）。有一则 2021 年的更正声明（doi:10.1038/s41598-021-92483-7），未能打开。||Abstract, Results (pp. 3–5) and Methods (pp. 9–10) checked in the PDF. A 2021 correction exists (doi:10.1038/s41598-021-92483-7) and could not be opened.'},
+altimira2022:{t:'Altimira 2022',c:'Altimira F, Arias-Aravena M, Jian L, Real N, Correa P, González C, Godoy S, Castro JF, Zamora O, Vergara C, Vitta N, Tapia E. Genomic and experimental analysis of the insecticidal factors secreted by the entomopathogenic fungus Beauveria pseudobassiana RGM 2184. Journal of Fungi 2022; 8(3): 253.',u:'https://doi.org/10.3390/jof8030253',k:'pdf',v:1,get:'have',f:P+'altimira2022.pdf',use:'模板二||Template 2',n:'对照了 PDF 的摘要、方法（第 2 至 5 页）和结果的主要部分（第 5 至 13 页）。||Abstract, Methods (pp. 2–5) and the main Results (pp. 5–13) checked in the PDF.'},
+vignolle2020:{t:'Vignolle 2020',c:'Vignolle GA, Mach RL, Mach-Aigner AR, Derntl C. Novel approach in whole genome mining and transcriptome analysis reveal conserved RiPPs in Trichoderma spp. BMC Genomics 2020; 21: 258.',u:'https://doi.org/10.1186/s12864-020-6653-6',k:'pdf',v:1,get:'have',f:P+'vignolle2020.pdf',use:'模板三||Template 3',n:'对照了 PDF 的摘要、结果的主要部分（第 3 至 8 页）和方法（第 10 至 11 页）。||Abstract, the main Results (pp. 3–8) and Methods (pp. 10–11) checked in the PDF.'},
+staats2014:{t:'Staats 2014',c:'Staats CC, Junges Â, Guedes RLM, et al. Comparative genome analysis of entomopathogenic fungi reveals a complex set of secreted proteins. BMC Genomics 2014; 15: 822.',u:'https://doi.org/10.1186/1471-2164-15-822',k:'pdf',v:1,get:'have',f:P+'staats2014.pdf',use:'模板四||Template 4',n:'对照了 PDF 的摘要、结果（第 3、5、9、11 页）和方法（第 13 至 15 页）。||Abstract, Results (pp. 3, 5, 9, 11) and Methods (pp. 13–15) checked in the PDF.'},
+teshima2022:{t:'Teshima 2022',c:'Teshima T, Funai R, Nakazawa T, Ito J, Utsumi T, Kakumyan P, Mukai H, Yoshiga T, Murakami R, Nakagawa K, Honda Y, Matsui K. Coprinopsis cinerea dioxygenase is an oxygenase forming 10(S)-hydroperoxide of linoleic acid, essential for mushroom alcohol, 1-octen-3-ol, synthesis. Journal of Biological Chemistry 2022; 298(11): 102507.',u:'https://doi.org/10.1016/j.jbc.2022.102507',k:'pmc',v:1,get:'oa',pmc:'PMC9579011',use:'1-辛烯-3-醇第一步的酶；损伤触发；查询序列||Enzyme for the first step to 1-octen-3-ol; wound activation; query sequences',n:'读了 PMC 全文中关于查询序列、损伤后生成、基因敲除和裂解步骤的段落。||Passages on query sequences, formation after damage, gene disruption and the cleavage step were read in the PMC full text.'},
+su2022:{t:'Su 2022',c:'Su T, Chen Y, Liu H, Gao Y, Guo J, Li Y, Qi Y, Qiu L. The biosynthesis of 1-octene-3-ol by a multifunctional fatty acid dioxygenase and hydroperoxide lyase in Agaricus bisporus. Journal of Fungi 2022; 8(8): 827.',u:'https://doi.org/10.3390/jof8080827',k:'pmc',v:1,get:'oa',pmc:'PMC9410191',use:'AbLOX 与 AbHPL 的身份和登录号||Identity and accessions of AbLOX and AbHPL',n:'读了 PMC 全文中关于基因检索、结构域、反义抑制和讨论的段落。||Passages on gene retrieval, domains, antisense suppression and the discussion were read in the PMC full text.'},
+orban:{t:'Orban 2021',c:'Orban A, Weber A, Herzog R, Hennicke F, Rühl M. Transcriptome of different fruiting stages in the cultivated mushroom Cyclocybe aegerita suggests a complex regulation of fruiting and reveals enzymes putatively involved in fungal oxylipin biosynthesis. BMC Genomics 2021; 22: 324.',u:'https://doi.org/10.1186/s12864-021-07648-5',k:'pmc',v:1,get:'oa',pmc:'PMC8097960',use:'挥发组加转录组的设计；相关分析的局限||Volatilome plus transcriptome design; limits of correlation',n:'读了 PMC 全文中关于氧脂途径候选酶和相关分析的段落。||Passages on candidate oxylipin enzymes and the correlation analysis were read in the PMC full text.'},
+lee2020:{t:'Lee 2020',c:'Lee NY, Choi DH, Kim MG, Jeong MJ, Kwon HJ, Kim DH, Kim YG, di Luccio E, Arioka M, Yoon HJ, Kim JG. Biosynthesis of (R)-(-)-1-octen-3-ol in recombinant Saccharomyces cerevisiae with lipoxygenase-1 and hydroperoxide lyase genes from Tricholoma matsutake. Journal of Microbiology and Biotechnology 2020; 30(2): 296–305.',u:'https://doi.org/10.4014/jmb.2001.01049',k:'pmc',v:1,get:'oa',pmc:'PMC9728333',use:'松茸 LOX 与 HPL；酵母验证路线||Matsutake LOX and HPL; validation in yeast',n:'读了摘要和 PMC 全文中关于基因长度的段落。||Abstract and the passages on gene lengths were read in the PMC full text.'},
+pleurotus:{t:'Lee 2023',c:'Lee C-H, Lee Y-Y, Chang Y-C, Pon W-L, Lee S-P, Wali N, Nakazawa T, Honda Y, Shie J-J, Hsueh Y-P. A carnivorous mushroom paralyzes and kills nematodes via a volatile ketone. Science Advances 2023; 9(3): eade4809.',u:'https://doi.org/10.1126/sciadv.ade4809',k:'pmc',v:1,get:'oa',pmc:'PMC9848476',use:'3-辛酮杀线虫的机制||How 3-octanone kills nematodes',n:'读了 PMC 全文中关于突变体筛选和 3-辛酮检测的段落。该文没有鉴定 3-辛酮的合成基因。||Passages on the mutant screen and detection of 3-octanone were read in the PMC full text. The paper does not identify genes for 3-octanone synthesis.'},
+liu2026:{t:'Liu 2026',c:'Liu C, Liu C, Shen B, Zhong C, Xie J, Zheng M, Jin J. Multi-omics-guided discovery of CYP5035 enables heterologous production and engineering of pachymic acid in yeast. Journal of Biological Engineering 2026; 20(1).',u:'https://doi.org/10.1186/s13036-026-00698-x',k:'pmc',v:1,get:'oa',pmc:'PMC13343624',use:'茯苓中从化合物到基因的完整范例||A complete compound-to-gene example in Fuling',n:'读了 PMC 全文中关于实验设计、重复数和差异表达标准的段落。||Passages on design, replicates and differential expression criteria were read in the PMC full text.'},
+luo2020:{t:'Luo 2020',c:'Luo H, Qian J, Xu Z, Liu W, Xu L, Li Y, et al. The Wolfiporia cocos genome and transcriptome shed light on the formation of its edible and medicinal sclerotium. Genomics, Proteomics & Bioinformatics 2020; 18(4): 455–467.',u:'https://doi.org/10.1016/j.gpb.2019.01.007',k:'abs',v:1,get:'oa',use:'茯苓基因组与转录组||Fuling genome and transcriptome',n:'只读了摘要。开放获取，后续补读。||Abstract only. Open access; to be read.'},
+cao2021:{t:'Cao 2021',c:'Cao S, Yang Y, Bi G, Nelson D, Hu S, Makunga NP, Yu B, Liu X, Li X, Hu X. Genomic and transcriptomic insight of giant sclerotium formation of wood-decay fungi. Frontiers in Microbiology 2021; 12: 746121.',u:'https://doi.org/10.3389/fmicb.2021.746121',k:'abs',v:1,get:'oa',use:'茯苓染色体水平基因组||Chromosome-level Fuling genome',n:'只读了摘要。开放获取，后续补读。||Abstract only. Open access; to be read.'},
+wu2020:{t:'Wu 2020',c:'Wu F, Li S-J, Dong C-H, Dai Y-C, Papp V. The genus Pachyma (syn. Wolfiporia) reinstated and species clarification of the cultivated medicinal mushroom “Fuling” in China. Frontiers in Microbiology 2020; 11: 590788.',u:'https://doi.org/10.3389/fmicb.2020.590788',k:'abs',v:1,get:'oa',use:'茯苓的分类与命名||Taxonomy and naming of Fuling',n:'只读了摘要。||Abstract only.'},
+liu2024:{t:'Liu 2024',c:'Liu, Jing, Li, et al. An omics-based characterization of Wolfiporia cocos reveals three CYP450 members involved in the biosynthetic pathway of pachymic acid. Communications Biology 2024; 7: 666.',u:'https://doi.org/10.1038/s42003-024-06323-1',k:'abs',v:1,get:'oa',use:'茯苓酸途径的 CYP450||CYP450s of the pachymic acid pathway',n:'只读了摘要。||Abstract only.'},
+crispr2022:{t:'Xie 2022',c:'Xie Z, Zhong C, Liu X, Wang Z, Zhou R, Xie J, Zhang S, Jin J. Genome editing in the edible fungus Poria cocos using CRISPR-Cas9 system integrating genome-wide off-target prediction and detection. Frontiers in Microbiology 2022; 13: 966231.',u:'https://doi.org/10.3389/fmicb.2022.966231',k:'abs',v:1,get:'oa',use:'茯苓基因组编辑||Genome editing in Fuling',n:'只读了摘要片段。||Abstract excerpt only.'},
+blacklock2010:{t:'Blacklock 2010',c:'Blacklock BJ, Scheffler BE, Shepard MR, Jayasuriya N, Minto RE. Functional diversity in fungal fatty acid synthesis. Journal of Biological Chemistry 2010; 285(37): 28442–28449.',u:'https://doi.org/10.1074/jbc.M110.151498',k:'abs',v:1,get:'oa',use:'担子菌去饱和酶与乙炔酶||Basidiomycete desaturase and acetylenase',n:'只读了摘要。||Abstract only.'},
+vuralhan2003:{t:'Vuralhan 2003',c:'Vuralhan Z, Morais MA, Tai S-L, Piper MDW, Pronk JT. Identification and characterization of phenylpyruvate decarboxylase genes in Saccharomyces cerevisiae. Applied and Environmental Microbiology 2003; 69(8): 4534–4541.',u:'https://doi.org/10.1128/AEM.69.8.4534-4541.2003',k:'abs',v:1,get:'unk',use:'酵母 ARO10||Yeast ARO10',n:'只读了摘要。||Abstract only.'},
+sun2021:{t:'Sun 2021',c:'Sun L, Xin G, Hou Z, Zhao X, Xu H, Bao X, Xia R, Li Y, Li L. Biosynthetic mechanism of key volatile biomarkers of harvested Lentinula edodes triggered by spore release. Journal of Agricultural and Food Chemistry 2021; 69(32): 9350–9361.',u:'https://doi.org/10.1021/acs.jafc.1c02410',k:'pmc',v:1,get:'have',f:P+'sun2021.pdf',use:'挥发物加转录组找基因的直接模板||A direct template for finding genes from volatiles plus transcriptome',n:'读了 PDF 中的方法、统计和途径分析段落。三个时期取样，结论基于表达量与含量的相关。||Methods, statistics and pathway passages were read in the PDF. Three stages were sampled; conclusions rest on correlation between expression and content.'},
+ferrari2018:{t:'Ferrari 2018',c:'Ferrari R, Lacaze I, Le Faouder P, Bertrand-Michel J, Oger C, Galano J-M, Durand T, Moularat S, Chan Ho Tong L, Boucher C, Kilani J, Petit Y, Vanparis O, Trannoy C, Brun S, Lalucque H, Malagnac F, Silar P. Cyclooxygenases and lipoxygenases are used by the fungus Podospora anserina to repel nematodes. Biochimica et Biophysica Acta – General Subjects 2018; 1862(10): 2174–2182.',u:'https://doi.org/10.1016/j.bbagen.2018.07.012',k:'pmc',v:1,get:'have',f:P+'ferrari2018.pdf',use:'氧脂基因与驱避线虫的因果证据||Causal evidence linking oxylipin genes to nematode repellence',n:'读了 PDF 中的基因、突变体、挥发物和线虫选择实验段落。||Passages on the genes, mutants, volatiles and the worm choice assay were read in the PDF.'},
+kim2026:{t:'Kim 2026',c:'Kim JH, Park YJ, Jang MJ. Analysis of volatile organic compounds and comparison of heat resistance related gene expression in Pleurotus ostreatus under heat stress. Mycobiology 2026; 54(1): 100–111.',u:'https://doi.org/10.1080/12298093.2025.2599029',k:'abs',v:1,get:'oa',pmc:'PMC12784641',use:'醇脱氢酶与 3-辛酮||Alcohol dehydrogenase and 3-octanone',n:'只读了摘要。||Abstract only.'},
+veronico2023:{t:'Veronico 2023',c:'Veronico P, Sasanelli N, Troccoli A, Myrta A, Midthassel A, Butt T. Evaluation of fungal volatile organic compounds for control the plant parasitic nematode Meloidogyne incognita. Plants 2023; 12(10): 1935.',u:'https://doi.org/10.3390/plants12101935',k:'abs',v:1,get:'oa',use:'两种 VOC 对根结线虫的毒力||Toxicity of two VOCs to root-knot nematode',n:'只读了摘要。||Abstract only.'},
+khoja2021:{t:'Khoja 2021',c:'Khoja S, Eltayef KM, Baxter I, Myrta A, Bull JC, Butt T. Volatiles of the entomopathogenic fungus, Metarhizium brunneum, attract and kill plant parasitic nematodes. Biological Control 2021; 152: 104472.',u:'https://doi.org/10.1016/j.biocontrol.2020.104472',k:'abs',v:1,get:'unk',use:'绿僵菌挥发物与线虫||Metarhizium volatiles and nematodes',n:'只读了摘要和要点。||Abstract and highlights only.'},
+su2025:{t:'Su 2025',c:'Su X, Luo Y, Hu J, Xia Y, Liu M, Li Y, Wang H. Molecular mechanisms of the biological control of pine wilt disease using microorganisms. Microorganisms 2025; 13(6): 1215.',u:'https://doi.org/10.3390/microorganisms13061215',k:'abs',v:1,get:'oa',pmc:'PMC12195133',use:'综述：微生物防治松材线虫病||Review: microbial control of pine wilt disease',n:'只读了摘要。||Abstract only.'},
+ayaz2024:{t:'Ayaz 2024',c:'Ayaz, Zhao, Zhao, et al. Biocontrol of plant parasitic nematodes by bacteria and fungi: a multi-omics approach for the exploration of novel nematicides in sustainable agriculture. Frontiers in Microbiology 2024; 15: 1433716.',u:'https://doi.org/10.3389/fmicb.2024.1433716',k:'abs',v:1,get:'oa',pmc:'PMC11316259',use:'综述：多组学发掘杀线虫物质||Review: multi-omics discovery of nematicides',n:'只读了摘要。||Abstract only.'},
+cheng2026:{t:'Cheng 2026',c:'Cheng X, Liu L, Zhu Z, Chen M, Wang W, Li J, Bermudez RS, Zhang X, He W. Comparative genomics analysis reveals the genomic basis of S8 proteases, CAZymes, and secondary metabolism associated with nematode biocontrol in Purpureocillium lilacinum. International Journal of Molecular Sciences 2026; 27(11): 4687.',u:'https://doi.org/10.3390/ijms27114687',k:'abs',v:1,get:'oa',pmc:'PMC13256968',use:'线虫生防真菌的比较基因组||Comparative genomics of nematode biocontrol fungi',n:'只读了摘要。||Abstract only.'},
+aoryzae:{t:'A. oryzae study',c:'Study of the pathway from phenylalanine to 2-phenylethanol in Aspergillus oryzae; Saccharomyces Genome Database literature record S000179745.',u:'https://yeastgenome.org/reference/S000179745',k:'abs',v:0,get:'unk',use:'经苯乙胺的另一条途径||The alternative route via phenylethylamine',n:'只读了数据库记录里的摘要片段，书目信息未核对。||Only an abstract excerpt in the database record was read; bibliographic details unverified.'},
+tan2025:{t:'Tan 2025',c:'Tan Z-M, Shen B-M, Tan Y, Yu J-X, Shen A-R, Li S-N, Liu L-N. A safety evaluation of culturing Wolfiporia hoelen with plague wood as base material which infected with Bursaphelenchus xylophilus. Hunan For. Sci. Technol. 2025; 52: 91–95.',u:'',k:'none',v:0,get:'need',use:'林间试验：茯苓菌丝处理疫木||Field trial: treating infested wood with Fuling mycelium',n:'未读。书目信息和结果转引自 Li 2026 的引言与参考文献表。||Not read. Bibliographic details and results are taken from the introduction and reference list of Li 2026.'},
+icmje:{t:'ICMJE',c:'International Committee of Medical Journal Editors. Defining the Role of Authors and Contributors. Recommendations for the Conduct, Reporting, Editing, and Publication of Scholarly Work in Medical Journals.',u:'https://www.icmje.org/recommendations/browse/roles-and-responsibilities/defining-the-role-of-authors-and-contributors.html',k:'abs',v:0,get:'oa',use:'署名标准||Authorship criteria',n:'读了网页检索摘录。目标期刊的具体要求以其投稿须知为准。||Read as web search excerpts. The target journal\'s own instructions take precedence.'}
+};
+const KLAB={pdf:'已读原文||Read in full',pmc:'已读相关段落||Relevant passages read',abs:'仅读摘要||Abstract only',none:'未读，转引||Not read; cited second-hand'};
+const EV={strong:'担子菌中有敲除或功能表达证据||Knockout or functional expression evidence in basidiomycetes',mid:'其他真菌或体外实验中已证实，茯苓需靠同源推断||Shown in other fungi or in vitro; inferred by homology for Fuling',weak:'途径或酶尚未阐明||Pathway or enzyme not yet established'};
+const ENZ={
+fad2:{n:'Δ12 脂肪酸去饱和酶与乙炔酶（FAD2 家族）||Δ12 fatty acid desaturase and acetylenase (FAD2 family)',ev:'strong',role:'把油酸变成亚油酸，为 C8 氧脂提供底物。它的变体乙炔酶能把双键进一步变成三键。||Turns oleate into linoleate, the substrate for C8 oxylipins. Its variant, acetylenase, converts a double bond into a triple bond.',q:'金黄鸡油菌的双功能去饱和酶和乙炔酶||The bifunctional desaturase and the acetylenase of Cantharellus formosus',d:'FA_desaturase（PF00487）；膜蛋白||FA_desaturase (PF00487); membrane protein',w:'去饱和酶和乙炔酶序列很相似，只能靠系统发育位置初步区分，最终要靠功能表达。||Desaturases and acetylenases are very similar in sequence; phylogeny gives a first guess and functional expression decides.',s:[['blacklock2010','摘要||Abstract']]},
+dox:{n:'脂肪酸双加氧酶（DOX，子囊菌中称 Ppo）||Fatty acid dioxygenase (DOX; Ppo in ascomycetes)',ev:'strong',role:'在亚油酸上加氧，生成氢过氧化物。||Oxygenates linoleic acid to a hydroperoxide.',q:'构巢曲霉 PpoC（AAT36614）；它在灰盖鬼伞中命中的两个蛋白 CcDOX1、CcDOX2（GenBank EAU90460.2、EAU86789.2）||A. nidulans PpoC (AAT36614); its two hits in C. cinerea, CcDOX1 and CcDOX2 (GenBank EAU90460.2, EAU86789.2)',d:'N 端环氧合酶样血红素过氧化物酶结构域（PF03098）加 C 端 P450 相关结构域（PF00067）||N-terminal cyclooxygenase-like haem peroxidase domain (PF03098) plus C-terminal P450-related domain (PF00067)',w:'担子菌和子囊菌的 DOX-P450 蛋白在树上分成两枝，参照序列要用担子菌的。CcDOX1 生成 10(S)-氢过氧化物，CcDOX2 推测生成 8-氢过氧化物，要看茯苓的拷贝与哪一个聚在一起。||Basidiomycete and ascomycete DOX-P450 proteins form two clades, so use basidiomycete references. CcDOX1 forms the 10(S)-hydroperoxide and CcDOX2 presumably the 8-hydroperoxide; see which one the Fuling copies cluster with.',s:[['teshima2022','Results：BLASTP 检索；图 3B 系统发育树||Results: BLASTP search; Fig. 3B phylogeny']]},
+lox:{n:'Cop4 类加氧酶（AbLOX）与经典脂氧合酶||Cop4-type oxygenase (AbLOX) and classical lipoxygenases',ev:'mid',role:'另一类能把亚油酸氧化成氢过氧化物的酶。双孢蘑菇中 AbLOX 与 AbHPL 组合可在体外生成 1-辛烯-3-醇，反义抑制后菌丝产量下降。||A second kind of enzyme that oxidises linoleic acid to a hydroperoxide. In Agaricus, AbLOX plus AbHPL make 1-octen-3-ol in vitro and antisense suppression lowers mycelial output.',q:'双孢蘑菇 AbLOX（XP_006459300）；松茸 LOX-1、-2、-3（1,052 至 1,284 个氨基酸）||A. bisporus AbLOX (XP_006459300); matsutake LOX-1, -2, -3 (1,052 to 1,284 amino acids)',d:'AbLOX 与倍半萜合酶 Cop4 同源，以序列本身为准；经典脂氧合酶用 Lipoxygenase（PF00305）||AbLOX is homologous to the sesquiterpene synthase Cop4, so search with the sequence itself; for classical lipoxygenases use Lipoxygenase (PF00305)',w:'基因组注释不会把 AbLOX 这类蛋白标成脂氧合酶。只按注释名或 Pfam 脂氧合酶结构域去找会漏掉它。||Annotation will not label AbLOX-type proteins as lipoxygenases. Searching by annotation name or the Pfam lipoxygenase domain alone will miss them.',s:[['su2022','2.1 小节：基因检索与登录号；Discussion：AbLOX 与 Cop4 高度同源||Section 2.1: gene retrieval and accessions; Discussion: AbLOX highly homologous to Cop4'],['lee2020','Results：各基因编码蛋白的长度||Results: protein lengths']]},
+hpl:{n:'氢过氧化物裂解酶（CYP61 样 P450）||Hydroperoxide lyase (CYP61-like P450)',ev:'mid',role:'把 10(S)-氢过氧化物切开，释放出 1-辛烯-3-醇。||Cleaves the 10(S)-hydroperoxide to release 1-octen-3-ol.',q:'双孢蘑菇 AbHPL（XP_006454582）；松茸 HPL（519 个氨基酸）。两者氨基酸序列一致性 65.10%||A. bisporus AbHPL (XP_006454582); matsutake HPL (519 amino acids). The two share 65.10% amino acid identity',d:'细胞色素 P450（PF00067），属 C-22 甾醇去饱和酶亚家族，类似酵母 ERG5；不同于植物的 CYP74 型裂解酶||Cytochrome P450 (PF00067) of the C-22 sterol desaturase subfamily, similar to yeast ERG5; unlike the plant CYP74-type lyases',w:'推断：真菌都有合成麦角甾醇用的 ERG5，它与裂解酶同属一个亚家族，要靠拷贝数和建树区分。另外，鬼伞的研究认为这一步的酶尚未确定，但发现微粒体组分能完成裂解且不依赖 CcDOX1，与膜结合的 P450 相符。||Inference: every fungus has ERG5 for ergosterol synthesis in the same subfamily, so copy number and a tree are needed to tell them apart. The Coprinopsis study regards the enzyme as unidentified, but found that microsomes perform the cleavage independently of CcDOX1, which fits a membrane-bound P450.',s:[['su2022','Introduction 与 Results：HPL 的结构域；图 S3||Introduction and Results: HPL domain structure; Fig. S3'],['teshima2022','Results：10(S)-hydroperoxide is cleaved independent of CcDOX1；图 7||Results: 10(S)-hydroperoxide is cleaved independent of CcDOX1; Fig. 7']]},
+adh:{n:'醇脱氢酶与短链脱氢酶（ADH、SDR）||Alcohol dehydrogenases and short-chain dehydrogenases (ADH, SDR)',ev:'weak',role:'催化醇与醛、酮之间的互变。平菇中报道 ADH 加速 1-辛烯-3-醇向 3-辛酮的转化。||Interconvert alcohols with aldehydes and ketones. In the oyster mushroom ADH is reported to speed the conversion of 1-octen-3-ol to 3-octanone.',q:'没有针对这几个底物的已验证序列。茶树菇研究列出了表达量高的候选||No verified sequence for these substrates. The Cyclocybe study lists highly expressed candidates',d:'ADH_N（PF08240）加 ADH_zinc_N（PF00107），或 adh_short（PF00106）||ADH_N (PF08240) plus ADH_zinc_N (PF00107), or adh_short (PF00106)',w:'每个真菌基因组里有几十到上百个成员，凭序列无法判断底物。必须靠表达数据筛选。||Each fungal genome has dozens to hundreds of members and sequence cannot tell the substrate. Expression data must do the filtering.',s:[['kim2026','摘要||Abstract'],['orban','Results：ADH 候选基因；附图 S10||Results: putative ADHs; Additional file 6, Fig. S10']]},
+er:{n:'烯还原酶（老黄酶家族）||Ene-reductases (old yellow enzyme family)',ev:'weak',role:'还原与羰基共轭的碳碳双键。推测由它把 1-辛烯-3-酮变成 3-辛酮。||Reduce a carbon-carbon double bond conjugated to a carbonyl. Presumed to turn 1-octen-3-one into 3-octanone.',q:'可用酵母 OYE2、OYE3 作起点；茶树菇研究用已表征的烯还原酶做 BLAST||Start from yeast OYE2 and OYE3; the Cyclocybe study used characterised ene-reductases as BLAST queries',d:'Oxidored_FMN（PF00724）||Oxidored_FMN (PF00724)',w:'化学上合理的推测，没有真菌功能实验证据。||A chemically reasonable proposal with no functional evidence in fungi.',s:[['orban','Results：烯还原酶候选基因；附图 S11||Results: putative ene-reductases; Additional file 6, Fig. S11']]},
+aro8:{n:'芳香族氨基转移酶（ARO8、ARO9 类）||Aromatic aminotransferases (ARO8, ARO9 type)',ev:'mid',role:'把苯丙氨酸的氨基转走，生成苯丙酮酸。||Remove the amino group of phenylalanine to give phenylpyruvate.',q:'酿酒酵母 ARO8、ARO9||S. cerevisiae ARO8 and ARO9',d:'Aminotran_1_2（PF00155）||Aminotran_1_2 (PF00155)',w:'这类酶同时参与基础代谢，几乎所有真菌都有。找到同源基因不等于它参与挥发物合成。||These enzymes also serve primary metabolism and occur in nearly all fungi. A homologue is not evidence of a role in volatile synthesis.',s:[['vuralhan2003','摘要||Abstract']]},
+aro10:{n:'苯丙酮酸脱羧酶（ARO10 类）||Phenylpyruvate decarboxylase (ARO10 type)',ev:'mid',role:'苯丙酮酸脱羧生成苯乙醛，是直接产出目标物的一步。||Decarboxylates phenylpyruvate to phenylacetaldehyde, the step that makes the target directly.',q:'酿酒酵母 ARO10||S. cerevisiae ARO10',d:'硫胺素焦磷酸依赖酶的三个结构域（PF02776、PF00205、PF02775）||The three domains of thiamine pyrophosphate enzymes (PF02776, PF00205, PF02775)',w:'丙酮酸脱羧酶属于同一家族，需要建树区分。||Pyruvate decarboxylases belong to the same family; a tree is needed.',s:[['vuralhan2003','摘要||Abstract']]},
+aadc:{n:'芳香族氨基酸脱羧酶与胺氧化酶||Aromatic amino acid decarboxylase and amine oxidase',ev:'weak',role:'苯丙氨酸先脱羧成苯乙胺，再被氧化成苯乙醛。||Phenylalanine is decarboxylated to phenylethylamine, which is then oxidised to phenylacetaldehyde.',q:'米曲霉 AadA||A. oryzae AadA',d:'Pyridoxal_deC（PF00282）；胺氧化酶另查||Pyridoxal_deC (PF00282); look up the amine oxidase separately',w:'只在米曲霉中有报道，担子菌中是否存在尚不清楚。||Reported only in A. oryzae; unknown in basidiomycetes.',s:[['aoryzae','文献记录摘要||Database record abstract']]}
+};
+
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const root=document.documentElement;
+let lang='zh';
+const T=s=>{if(!s)return'';const p=String(s).split('||');return lang==='en'&&p[1]!==undefined?p[1]:p[0]};
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function srcBtn(id,loc){const b=el('button','src',SRC[id].t);b.dataset.s=id;if(loc)b.dataset.loc=loc;return b}
+
+/* ---------- language ---------- */
+function setLang(l,save){lang=l==='en'?'en':'zh';root.dataset.lang=lang;root.lang=lang==='en'?'en':'zh-CN';$('#langbtn').textContent=lang==='en'?'中文':'English';
+  if(save){try{localStorage.setItem('fuling-lang',lang)}catch(e){}}
+  renderRefs();prog();const p=$('.cmp:not([hidden]) [aria-pressed="true"]');if(p)showEnz(p);else pickCmp(curCmp);drawDish()}
+$('#langbtn').addEventListener('click',()=>setLang(lang==='en'?'zh':'en',true));
+
+/* ---------- source drawer + lightbox + enzymes ---------- */
+const drawer=$('#drawer');
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.src[data-s]'); if(b){const s=SRC[b.dataset.s]; if(!s)return;
+    $('#dwTitle').textContent=s.t; $('#dwCite').textContent=s.c; $('#dwRead').textContent=T(s.n);
+    const bd=$('#dwBadge');bd.className='read '+(s.k==='abs'?'':s.k);bd.textContent=T(KLAB[s.k]);
+    $('#dwLocWrap').hidden=!b.dataset.loc; $('#dwLoc').textContent=T(b.dataset.loc);
+    $('#dwFileWrap').hidden=!s.f; $('#dwFile').textContent=s.f||''; $('#dwLink').hidden=!s.u; if(s.u)$('#dwLink').href=s.u;
+    drawer.showModal(); return}
+  if(e.target===drawer||e.target.closest('#dwClose')){drawer.close();return}
+  const z=e.target.closest('[data-zoom]'); if(z){$('#lbImg').src=z.dataset.zoom;$('#lbImg').alt=$('img',z).alt;$('#lightbox').showModal();return}
+  if(e.target.id==='lbImg'||e.target.id==='lightbox'){$('#lightbox').close();return}
+  const en=e.target.closest('[data-enz]'); if(en){showEnz(en);return}
+});
+function showEnz(btn){const panel=btn.closest('.cmp'),box=$('.enz',panel),z=ENZ[btn.dataset.enz];
+  $$('[data-enz]',panel).forEach(x=>x.setAttribute('aria-pressed',x===btn));
+  box.innerHTML=''; const h=el('h4','',T(z.n)); h.append(el('span','ev '+z.ev,T(EV[z.ev]))); box.append(h);
+  const dl=el('dl'); [['它做什么||What it does',z.role],['用什么去搜||Search with',z.q],['核对结构域||Check domains',z.d],['要小心的||Watch out',z.w]].forEach(([k,v])=>dl.append(el('dt','',T(k)),el('dd','',T(v))));
+  const dd=el('dd');z.s.forEach(([id,loc])=>dd.append(srcBtn(id,loc)));dl.append(el('dt','',T('依据||Evidence')),dd);box.append(dl)}
+let curCmp='octenol';
+function pickCmp(id){curCmp=id;$$('[data-cmp]').forEach(b=>b.setAttribute('aria-selected',b.dataset.cmp===id));
+  $$('[data-panel]').forEach(p=>{p.hidden=p.dataset.panel!==id; if(!p.hidden){const first=$('[data-enz]',p),box=$('.enz',p),on=$('[aria-pressed="true"]',p); if(first)showEnz(on||first); else{box.innerHTML='';box.append(el('p','hint',T('这个化合物暂时没有可搜索的候选酶。||No searchable candidate enzyme for this compound yet.')))}}})}
+$$('[data-cmp]').forEach(b=>b.addEventListener('click',()=>pickCmp(b.dataset.cmp)));
+$$('[data-pick]').forEach(a=>a.addEventListener('click',()=>pickCmp(a.dataset.pick)));
+$$('[data-paper]').forEach(b=>b.addEventListener('click',()=>{$$('[data-paper]').forEach(x=>x.setAttribute('aria-selected',x===b));$$('[data-ppanel]').forEach(p=>p.hidden=p.dataset.ppanel!==b.dataset.paper)}));
+
+/* ---------- checklist ---------- */
+const boxes=$$('.step input'); let saved={}; try{saved=JSON.parse(localStorage.getItem('fuling-steps')||'{}')}catch(e){}
+function prog(){const n=boxes.filter(b=>b.checked).length;$('#pcount').textContent=T('已完成||Done')+' '+n+' / '+boxes.length;$('#pfill').style.width=(n/boxes.length*100)+'%';boxes.forEach(b=>b.closest('.step').classList.toggle('done',b.checked))}
+boxes.forEach(b=>{b.checked=!!saved[b.id];b.addEventListener('change',()=>{saved[b.id]=b.checked;try{localStorage.setItem('fuling-steps',JSON.stringify(saved))}catch(e){}prog()})});
+
+/* ---------- glossary ---------- */
+$('#gq').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let n=0;$$('#gloss div').forEach(d=>{const hit=!q||d.textContent.toLowerCase().includes(q);d.hidden=!hit;if(hit)n++});$('#gempty').hidden=n>0});
+
+/* ---------- references view ---------- */
+function renderRefs(){const tb=$('#reftable');tb.innerHTML='';const hr=el('tr');['文献||Source','在本课题中的用途||Use in this project','阅读方式||How read','书目记录||Record','获取||Access'].forEach(h=>hr.append(el('th','',T(h))));tb.append(hr);
+  const GET={have:'文件夹里已有||In the project folder',oa:'可免费获取||Free to read',need:'需要下载||To download',unk:'未确认||Not checked'};
+  const nl=$('#needlist');nl.innerHTML='';
+  Object.entries(SRC).forEach(([id,s])=>{const tr=el('tr');const a=el('td');a.append(srcBtn(id));tr.append(a,el('td','',T(s.use)));
+    const k=el('td');k.append(el('span','read '+(s.k==='abs'?'':s.k),T(KLAB[s.k])));tr.append(k,el('td','',T(s.v?'已核对||Verified':'未核对||Not verified')));
+    const g=el('td');if(s.pmc){const l=el('a','',s.pmc);l.href='https://pmc.ncbi.nlm.nih.gov/articles/'+s.pmc+'/';l.target='_blank';l.rel='noopener';g.append(l)}else g.textContent=T(GET[s.get]);tr.append(g);tb.append(tr);
+    if(s.get==='need'){const li=el('li'),d=el('div');d.append(el('b','',s.t+'  '),el('span','',T(s.use)),el('small','',T(s.n)));li.append(d);if(s.u){const l=el('a','',T('打开原文页||Open source page'));l.href=s.u;l.target='_blank';l.rel='noopener';li.append(l)}nl.append(li)}})}
+
+/* ---------- router ---------- */
+const VIEWS=['home','plan','handbook','refs'];
+function route(){const h=decodeURIComponent(location.hash.slice(1))||'home';let v=h.split('-')[0];if(!VIEWS.includes(v))v='home';
+  $$('.view').forEach(x=>x.hidden=x.dataset.v!==v);$$('.tabs a').forEach(a=>{if(a.dataset.view===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  const t=h!==v&&document.getElementById(h);if(t)t.scrollIntoView();else scrollTo(0,0);onScroll();dishVisible()}
+addEventListener('hashchange',route);
+
+/* ---------- reading bar + scrollspy ---------- */
+function onScroll(){const h=root,max=h.scrollHeight-h.clientHeight;$('#readbar').style.width=(max>0?h.scrollTop/max*100:0)+'%';
+  const view=$('.view:not([hidden])'),links=$$('.rail a',view);if(!links.length)return;let cur=0;links.forEach((a,i)=>{const s=document.getElementById(a.getAttribute('href').slice(1));if(s&&s.getBoundingClientRect().top<150)cur=i});links.forEach((a,i)=>a.classList.toggle('on',i===cur))}
+addEventListener('scroll',onScroll,{passive:true});
+
+/* ---------- dish illustration (not data) ---------- */
+const cv=$('#dishCanvas'),cx=cv.getContext('2d'),slider=$('#dishT');
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=rng(7),N=30,DEAD=27,worms=[],hyphae=[];
+for(let i=0;i<N;i++){let x,y;do{x=120+R()*640;y=120+R()*640}while(Math.hypot(x-430,y-430)>330||Math.hypot(x-250,y-430)<150);worms.push({x,y,a:R()*6.28,ph:R()*6.28,sp:.8+R()*.6,die:i<4?4+R()*20:i<12?24+R()*24:i<DEAD?48+R()*24:1e9})}
+for(let i=0;i<46;i++)hyphae.push({a:R()*6.28,l:40+R()*70,c:(R()-.5)*30});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let playing=false,raf=0,t0=0;
+function drawDish(now){const cs=getComputedStyle(root),ink=cs.getPropertyValue('--ink').trim(),muted=cs.getPropertyValue('--muted').trim(),pine=cs.getPropertyValue('--pine').trim(),resin=cs.getPropertyValue('--resin').trim(),panel=cs.getPropertyValue('--panel').trim();
+  const t=+slider.value,tm=(now||0)/1000;cx.clearRect(0,0,860,860);cx.save();cx.beginPath();cx.arc(430,430,410,0,6.283);cx.clip();cx.fillStyle=panel;cx.fillRect(0,0,860,860);
+  const g=cx.createRadialGradient(250,430,40,250,430,120+Math.min(t,12)*45);g.addColorStop(0,resin);g.addColorStop(1,'transparent');cx.globalAlpha=Math.min(.34,.05+t*.02);cx.fillStyle=g;cx.fillRect(0,0,860,860);cx.globalAlpha=1;
+  cx.strokeStyle=pine;cx.lineWidth=2;cx.globalAlpha=.55;hyphae.forEach(h=>{const ex=250+Math.cos(h.a)*h.l,ey=430+Math.sin(h.a)*h.l;cx.beginPath();cx.moveTo(250,430);cx.quadraticCurveTo(250+Math.cos(h.a+.5)*h.l*.5+h.c*.2,430+Math.sin(h.a+.5)*h.l*.5,ex,ey);cx.stroke()});cx.globalAlpha=1;
+  cx.fillStyle=pine;cx.beginPath();cx.arc(250,430,34,0,6.283);cx.fill();
+  let alive=0;worms.forEach(w=>{const dead=t>=w.die;if(!dead)alive++;const amp=dead?1.5:9,wob=dead?0:Math.sin(tm*w.sp+w.ph)*.5;cx.save();cx.translate(w.x,w.y);cx.rotate(w.a+wob*.4);cx.beginPath();for(let s=-26;s<=26;s+=4){const yy=Math.sin(s*.16+(dead?w.ph:tm*5*w.sp+w.ph))*amp;s===-26?cx.moveTo(s,yy):cx.lineTo(s,yy)}cx.lineWidth=dead?3:4;cx.lineCap='round';cx.strokeStyle=dead?muted:ink;cx.globalAlpha=dead?.4:1;cx.stroke();cx.restore()});
+  cx.restore();cx.strokeStyle=muted;cx.lineWidth=3;cx.beginPath();cx.arc(430,430,410,0,6.283);cx.stroke();
+  $('#dishRead').textContent=t+' h  '+T('活动||moving')+' '+alive+' / '+N}
+function loop(now){if(playing){if(!t0)t0=now;const v=Math.min(72,(now-t0)/9000*72);slider.value=Math.round(v);if(v>=72){playing=false;setPlay()}}drawDish(now);raf=requestAnimationFrame(loop)}
+function setPlay(){const b=$('#dishPlay');b.innerHTML='';const zh=el('span','zh',playing?'暂停':(+slider.value>=72?'重新播放':'播放 72 小时')),en=el('span','en',playing?'Pause':(+slider.value>=72?'Replay':'Play 72 hours'));b.append(zh,en)}
+$('#dishPlay').addEventListener('click',()=>{if(reduce){slider.value=+slider.value>=72?0:72;drawDish();setPlay();return}if(playing){playing=false}else{if(+slider.value>=72)slider.value=0;t0=performance.now()-(+slider.value)/72*9000;playing=true}setPlay()});
+slider.addEventListener('input',()=>{playing=false;setPlay();drawDish(performance.now())});
+function dishVisible(){cancelAnimationFrame(raf);const on=!$('#home').hidden&&!reduce&&!document.hidden;if(on)raf=requestAnimationFrame(loop);else drawDish()}
+document.addEventListener('visibilitychange',dishVisible);
+
+/* ---------- boot ---------- */
+let l0='zh';try{l0=localStorage.getItem('fuling-lang')||((navigator.language||'zh').toLowerCase().startsWith('zh')?'zh':'en')}catch(e){}
+setLang(l0,false);setPlay();route();
+</script>
+</body>
+</html>
