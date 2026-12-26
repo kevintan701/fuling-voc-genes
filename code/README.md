@@ -81,6 +81,7 @@ Run from `code/`, with the virtual environment's interpreter:
 ../.venv/bin/python -m bioassay.simulate                      # writes SIMULATED_* tables
 ../.venv/bin/python -m bioassay.s1_dose_response <csv> --assay contact   [--simulated]
 ../.venv/bin/python -m bioassay.s2_time_course  <csv> --assay coculture_juvenile [--simulated]
+../.venv/bin/python -m bioassay.s2_survival     <csv> --assay coculture_juvenile [--simulated]   # sensitivity analysis
 cd r && Rscript crosscheck_s1.R <csv> contact [--simulated]    # after the Python run
 ```
 
@@ -133,7 +134,15 @@ never the responses.
 - reported: LT50 for treated groups with its 95 % interval, the probability that
   it lies inside the observed time range, and fitted against observed
   proportions for every group and time.
-- sensitivity analysis still to be written: interval-censored survival model.
+- sensitivity analysis (`bioassay/s2_survival.py`): the same counts as
+  interval-censored survival data. Each unit's counts become the numbers that
+  responded within each interval, with a multinomial likelihood. A constant
+  background hazard is estimated from the control groups and shared with the
+  treated units; the treatment adds a Weibull hazard. Reported: the LT50
+  attributable to the treatment, the LT50 of the total response, the Weibull
+  shape and the background response at the last time point. A later count
+  lower than an earlier one is treated as a recount and raised to the earlier
+  value; the number of such corrections is written to the run record.
 
 | parameter | prior |
 | --- | --- |
@@ -142,6 +151,29 @@ never the responses.
 | between-experiment sd (logit) | HalfNormal(0.5) |
 | between-unit sd (logit) | HalfNormal(0.5) |
 
+| parameter (survival model) | prior |
+| --- | --- |
+| log background rate (per hour) | Normal(log of the rate giving 5 % by 72 h, 1) |
+| log ratio between control groups | Normal(0, 0.5), summing to zero |
+| log Weibull scale (hours), per treated group | Normal(log 48, 1) |
+| Weibull shape, per treated group | LogNormal(log 2, 0.5) |
+| between-experiment sd (log hazard) | HalfNormal(0.5) |
+| between-unit sd (log hazard) | HalfNormal(0.5) |
+
 **Sampling**: 4 chains, 1000 warm-up and 1000 draws each, target acceptance
 0.98, seed 20261226. A run is acceptable when R-hat < 1.01 for the reported
 parameters, there are no divergences, and bulk effective sample size > 400.
+
+## Exploratory analyses
+
+Analyses outside the pre-specified plan live in `code/exploratory/` and say so
+in their output. Their written summaries are in `results/*.md`.
+
+```bash
+.venv/bin/python code/exploratory/tan2025_wood_decline.py    # from the repository root
+```
+
+`tan2025_wood_decline.py` re-analyses a published table
+(`data/published/tan2025_table1.csv`): the decline of nematode density in
+inoculated logs. It writes a summary table to `results/` and a figure to
+`docs/assets/figures/`.

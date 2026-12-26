@@ -71,3 +71,35 @@ def test_s2_recovers_lt50():
     assert row["lt50_h_new_experiment_lo95"] <= row["lt50_h_lo95"]
     fitted = s2.fitted_proportions(idata, data)
     assert np.all(np.abs(fitted["fitted_median"] - fitted["observed_pooled"]) < 0.08)
+
+
+@pytest.mark.slow
+def test_s2_survival_recovers_attributable_lt50_and_background():
+    from bioassay import s2_survival
+
+    df = validate(simulate.simulate_s2_cumulative(lt50_h=50.0, shape=3.0, background_at_72h=0.05, seed=31))
+    data = s2_survival.prepare(df, "coculture_juvenile")
+    assert data["n_counts_made_monotone"] == 0
+    assert (data["cells"].sum(axis=1) == data["n"]).all()
+    idata = s2_survival.fit(data, seed=7, **FAST)
+    diag = s2_survival.common.diagnostics(idata, ["log_background_rate", "log_scale_h", "shape"])
+    assert diag["max_r_hat"] < 1.05
+    assert diag["divergences"] <= 5
+    row = s2_survival.summarise(idata, data).iloc[0]
+    assert row["lt50_attributable_h_lo95"] < 50.0 < row["lt50_attributable_h_hi95"], row.to_dict()
+    assert row["weibull_shape_lo95"] < 3.0 < row["weibull_shape_hi95"]
+    assert row["background_response_at_last_time_lo95"] < 0.05 < row["background_response_at_last_time_hi95"]
+    assert row["lt50_total_h_median"] <= row["lt50_attributable_h_median"]
+
+
+def test_s2_survival_makes_recounts_monotone():
+    from bioassay import s2_survival
+
+    df = validate(simulate.simulate_s2_cumulative(n_experiments=1, n_units=1, seed=32))
+    unit = df["unit_id"].iloc[0]
+    rows = df.index[df["unit_id"] == unit]
+    df.loc[rows[1], "n_responded"] = df.loc[rows[0], "n_responded"] - 1 if df.loc[rows[0], "n_responded"] > 0 else 0
+    df.loc[rows[0], "n_responded"] = max(df.loc[rows[0], "n_responded"], 1)
+    data = s2_survival.prepare(df, "coculture_juvenile")
+    assert data["n_counts_made_monotone"] >= 1
+    assert (data["cells"] >= 0).all() and (data["cells"].sum(axis=1) == data["n"]).all()

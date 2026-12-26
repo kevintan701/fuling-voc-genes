@@ -13,7 +13,8 @@ genes behind its nematicidal volatiles.
 | --- | --- |
 | Research plan | Draft 0.3, under discussion with the collaborating group |
 | Literature base | Template papers and pathway literature reviewed; each source's reading depth is recorded on the site |
-| Bioassay statistics (S1 dose-response, S2 time course) | Models pre-specified and implemented; verified on simulated data; awaiting raw counts |
+| Bioassay statistics (S1 dose-response, S2 time course) | Models pre-specified and implemented, including a survival-model sensitivity analysis for S2; verified on simulated data; awaiting raw counts |
+| Re-analysis of published data | Decline of nematode density in inoculated logs (Tan et al. 2025, Table 1): exploratory summary in [`results/tan2025_wood_decline.md`](results/tan2025_wood_decline.md) |
 | Genome | Sequenced by the collaborating group (strain Xiangjing-28); not yet handed over |
 | Candidate-gene mining, phylogeny, comparative genomics | Not started; begins on receipt of the genome |
 | Transcriptome | Under discussion |
@@ -50,10 +51,13 @@ where available.
 | `code/` | Analysis code and locked environments; see [`code/README.md`](code/README.md) |
 | `code/bioassay/` | Dose-response (S1) and time-course (S2) models for the bioassay counts |
 | `code/tests/` | Test suite, including parameter-recovery tests on simulated data |
+| `code/exploratory/` | Analyses outside the pre-specified plan |
 | `data/templates/` | Template and column dictionary for raw bioassay counts |
+| `data/published/` | Small tables transcribed from published papers |
+| `results/*.md` | Written summaries of completed analyses |
 | `references/notes/` | Reading notes, one file per paper |
 
-Not in the repository: raw data, results, paper PDFs and unpublished material.
+Not in the repository: raw data, unpublished results, paper PDFs and other unpublished material.
 
 ## The site
 
