@@ -67,8 +67,10 @@ section it rests on, and how deeply that source was read.
 
 ## 参与方 / People
 
+分工为初步设想，待协商。 Roles below are proposals, to be agreed.
+
 - 谭著明博士团队（Dr. Zhu-Ming Tan's research group），湖南省林业科学院 — 菌株、培养、挥发物测定、杀线虫生测、基因组测序
-- 李赛男博士 — 2026 年论文第一作者，论文统稿
+- 李赛男博士 — 2026 年论文第一作者
 - Kevin — 计算分析（以个人身份参与，使用个人时间与设备）
 
 分工、署名和数据公开时间见研究计划中的「分工」与「数据、代码与署名」两节。
