@@ -179,8 +179,9 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 <dl class="status">
 <div><dt><span class="zh">当前阶段</span><span class="en">Stage</span></dt><dd><span class="zh">前期商讨</span><span class="en">Scoping</span></dd></div>
 <div><dt><span class="zh">基因组数据</span><span class="en">Genome data</span></dt><dd><span class="zh">等待交接</span><span class="en">Awaiting handoff</span></dd></div>
-<div><dt><span class="zh">研究计划书</span><span class="en">Research plan</span></dt><dd><span class="zh">第 0.2 版草案</span><span class="en">Draft v0.2</span></dd></div>
-<div><dt><span class="zh">最近更新</span><span class="en">Last updated</span></dt><dd>2026-12-25</dd></div>
+<div><dt><span class="zh">研究计划书</span><span class="en">Research plan</span></dt><dd><span class="zh">第 0.3 版草案</span><span class="en">Draft v0.3</span></dd></div>
+<div><dt><span class="zh">生测分析代码</span><span class="en">Bioassay analysis code</span></dt><dd><span class="zh">已就绪，等待原始计数</span><span class="en">Ready, awaiting raw counts</span></dd></div>
+<div><dt><span class="zh">最近更新</span><span class="en">Last updated</span></dt><dd>2026-12-26</dd></div>
 </dl>
 
 <style>
@@ -286,7 +287,7 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 <div>
 <header class="doc-head">
 <h1><span class="zh">研究计划书</span><span class="en">Research plan</span></h1>
-<p><span class="stamp"><span class="zh">草案 0.2</span><span class="en">Draft 0.2</span></span><span class="zh">供合作各方讨论，尚未定稿。2026 年 12 月 25 日。本版依据 Li 2026 全文更新，并新增统计分析计划。</span><span class="en">For discussion among collaborators; not final. 25 December 2026. This version is updated from the full text of Li 2026 and adds a statistical analysis plan.</span></p>
+<p><span class="stamp"><span class="zh">草案 0.3</span><span class="en">Draft 0.3</span></span><span class="zh">供合作各方讨论，尚未定稿。2026 年 12 月 26 日。本版确认了测序菌株，并写明生测分析的模型已在看到原始数据之前定稿。</span><span class="en">For discussion among collaborators; not final. 26 December 2026. This version records the sequenced strain and states that the bioassay models were fixed before any raw data were seen.</span></p>
 </header>
 
 <section class="sec" id="plan-summary">
@@ -410,7 +411,8 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 <dl><dt><span class="zh">方法</span><span class="en">Method</span></dt><dd><span class="zh">在看到表达数据之前写定评分规则：同源性、结构域完整性、系统发育位置、拷贝数、表达、与挥发物含量的关联、邻近基因，各占几分。按总分把候选分成三级。</span><span class="en">Write the scoring rules before seeing expression data: points for homology, domain completeness, phylogenetic position, copy number, expression, association with volatile abundance and gene neighbourhood. Sort candidates into three tiers by total.</span></dd>
 <dt><span class="zh">交付</span><span class="en">Product</span></dt><dd><span class="zh">证据分级的候选基因表，以及每个第一级候选对应的验证实验设计。线虫选择实验可参照柄孢霉的做法：野生型和突变体接种在平板两端，线虫放在中央，统计分布。</span><span class="en">The evidence-tiered candidate table, and a validation design for each top-tier candidate. A worm choice assay can follow the Podospora approach: wild type and mutant inoculated at opposite edges of a plate, worms placed in the centre, distribution counted.</span> <button class="src" data-s="ferrari2018" data-loc="第 2175 至 2176 页，方法 2.3 节；表 4||pp. 2175–2176, Methods section 2.3; Table 4">Ferrari 2018</button></dd></dl></article>
 </div>
-<div class="prose" style="margin-top:18px"><p><span class="zh">软件：R（drc、glmmTMB、emmeans、survival、DESeq2）和 Python。所有分析固定随机种子、锁定软件版本，代码和分析日志一并入库。哪些分析是事先指定的、哪些是探索性的，在结果中分别标注。</span><span class="en">Software: R (drc, glmmTMB, emmeans, survival, DESeq2) and Python. Every analysis fixes its random seed and locks software versions; code and an analysis log go into the repository. Results state which analyses were pre-specified and which exploratory.</span></p></div>
+<div class="prose" style="margin-top:18px"><p><span class="zh">软件：以 Python 为主（PyMC 分层模型），R 只用于一个对照脚本（drc 和 glmmTMB），两种独立实现的结果并排比较。所有分析固定随机种子、锁定软件版本，代码入库。哪些分析是事先指定的、哪些是探索性的，在结果中分别标注。</span><span class="en">Software: Python is the main language (hierarchical models in PyMC); R serves one cross-check script (drc and glmmTMB), and the two independent implementations are compared side by side. Every analysis fixes its random seed and locks software versions, and the code is in the repository. Results state which analyses were pre-specified and which exploratory.</span></p>
+<p><span class="zh">进度（2026 年 12 月 26 日）：S1 和 S2 的模型、先验和合格标准已写入代码库的 <code>code/README.md</code>，早于任何原始数据。代码只在模拟数据上测试过，用来确认能把设定的参数估回来；模拟数据不构成任何结果。</span><span class="en">Status (26 December 2026): the S1 and S2 models, their priors and the acceptance criteria are written down in <code>code/README.md</code> in the repository, ahead of any raw data. The code has been tested on simulated data only, to confirm that known parameters are recovered; simulated data are not results.</span></p></div>
 </section>
 
 <section class="sec" id="plan-roles">
@@ -473,7 +475,7 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 <p class="sub"><span class="zh">需要向团队确认的事项，以及两项需要各方商定的事。读过 Li 2026 全文后，有几项已经有了部分答案。</span><span class="en">Things to confirm with the team, and two for the parties to agree. After reading Li 2026 in full, several already have partial answers.</span></p>
 <div class="tablewrap"><table>
 <tr><th><span class="zh">要确认的问题</span><span class="en">Question</span></th><th><span class="zh">为什么重要</span><span class="en">Why it matters</span></th></tr>
-<tr><td><span class="zh">测序的是不是湘靖 28 号，即 2026 年论文里测挥发物的那一株</span><span class="en">Whether the sequenced strain is Xiangjing-28, the one whose volatiles were measured in the 2026 paper</span></td><td><span class="zh">不是同一株，基因组里有的基因未必对应测到的物质</span><span class="en">If not, genes in the genome may not correspond to the compounds measured</span></td></tr>
+<tr><td><span class="zh">已确认：测序菌株是湘靖 28 号，与 2026 年论文测挥发物的是同一株（团队答复，2026 年 12 月 26 日）</span><span class="en">Confirmed: the sequenced strain is Xiangjing-28, the same strain whose volatiles were measured in the 2026 paper (the group's reply, 26 December 2026)</span></td><td><span class="zh">基因型和表型来自同一菌株，可以直接对应</span><span class="en">Genotype and phenotype come from the same strain and correspond directly</span></td></tr>
 <tr><td><span class="zh">测序平台和深度，有没有 Hi-C</span><span class="en">Platform and depth; any Hi-C</span></td><td><span class="zh">决定组装的连续性和第 1 步的工作量</span><span class="en">Sets assembly contiguity and the effort in step 1</span></td></tr>
 <tr><td><span class="zh">交付的是原始数据、组装结果，还是已注释的全套结果</span><span class="en">Raw reads, an assembly, or a fully annotated genome</span></td><td><span class="zh">决定从第几步开始</span><span class="en">Decides which step to start from</span></td></tr>
 <tr><td><span class="zh">测的是单核菌丝还是双核菌丝</span><span class="en">Monokaryon or dikaryon</span></td><td><span class="zh">双核体会让基因拷贝数虚高</span><span class="en">A dikaryon inflates copy numbers</span></td></tr>
