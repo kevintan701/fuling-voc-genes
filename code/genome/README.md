@@ -21,7 +21,8 @@ came from:
 ```
 
 downloads the sequences to `data/reference/query_proteins.faa` and writes a
-report. Each returned record is checked against the organism or gene name the
+report. Last run on 26 December 2026: all 12 returned the expected protein;
+their lengths are recorded in the table as `length_aa`. Each returned record is checked against the organism or gene name the
 table expects; a `MISMATCH` means the accession is wrong and must be corrected
 before use.
 
