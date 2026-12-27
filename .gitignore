@@ -11,6 +11,7 @@ _superseded/
 # data/raw/ holds the real bioassay counts and stays off GitHub.
 # data/templates/ holds empty column templates and is tracked.
 # data/published/ holds small tables transcribed from published papers and is tracked.
+# data/reference/ holds downloaded reference sequences and is not tracked.
 data/*
 !data/.gitkeep
 !data/templates/

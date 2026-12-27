@@ -1,0 +1,13 @@
+id	pathway	step	protein	organism	database	accession	pfam	evidence	source	accession_checked	expect	note
+ppoc	C8 oxylipin	fatty acid dioxygenase	PpoC	Aspergillus nidulans	ncbi	AAT36614	PF03098;PF00067	strong	teshima2022	paper	nidulans	Ascomycete query used by Teshima et al. to find CcDOX1 and CcDOX2
+ccdox1	C8 oxylipin	fatty acid dioxygenase	CcDOX1	Coprinopsis cinerea	ncbi	EAU90460.2	PF03098;PF00067	strong	teshima2022	paper	Coprinopsis	Forms the 10(S)-hydroperoxide; basidiomycete reference
+ccdox2	C8 oxylipin	fatty acid dioxygenase	CcDOX2	Coprinopsis cinerea	ncbi	EAU86789.2	PF03098;PF00067	strong	teshima2022	paper	Coprinopsis	Presumed 8-hydroperoxide; basidiomycete reference
+ablox	C8 oxylipin	Cop4-type oxygenase	AbLOX	Agaricus bisporus	ncbi	XP_006459300	none expected	mid	su2022	paper	Agaricus	Homologous to sesquiterpene synthase Cop4; search by sequence, not by the lipoxygenase domain
+abhpl	C8 oxylipin	hydroperoxide lyase	AbHPL	Agaricus bisporus	ncbi	XP_006454582	PF00067	mid	su2022	paper	Agaricus	CYP61-like P450; distinguish from ERG5 by tree and copy number
+erg5	C8 oxylipin	outgroup for the lyase tree	ERG5	Saccharomyces cerevisiae	uniprot	P54781	PF00067	reference	uniprot	uniprot 2026-12-26	ERG5	C-22 sterol desaturase; every fungus has one
+oye2	C8 oxylipin	ene-reductase	OYE2	Saccharomyces cerevisiae	uniprot	Q03558	PF00724	weak	orban	uniprot 2026-12-26	OYE2	Starting query only; no functional evidence in fungi for this step
+oye3	C8 oxylipin	ene-reductase	OYE3	Saccharomyces cerevisiae	uniprot	P41816	PF00724	weak	orban	uniprot 2026-12-26	OYE3	Starting query only
+aro8	phenylalanine catabolism	aromatic aminotransferase	ARO8	Saccharomyces cerevisiae	uniprot	P53090	PF00155	mid	vuralhan2003	uniprot 2026-12-26	ARO8	Also primary metabolism; a homologue alone is not evidence
+aro9	phenylalanine catabolism	aromatic aminotransferase	ARO9	Saccharomyces cerevisiae	uniprot	P38840	PF00155	mid	vuralhan2003	uniprot 2026-12-26	ARO9	Also primary metabolism
+aro10	phenylalanine catabolism	phenylpyruvate decarboxylase	ARO10	Saccharomyces cerevisiae	uniprot	Q06408	PF02776;PF00205;PF02775	mid	vuralhan2003	uniprot 2026-12-26	ARO10	Makes phenylacetaldehyde directly
+pdc1	phenylalanine catabolism	outgroup for the decarboxylase tree	PDC1	Saccharomyces cerevisiae	uniprot	P06169	PF02776;PF00205;PF02775	reference	uniprot	uniprot 2026-12-26	PDC1	Pyruvate decarboxylase, same family as ARO10
