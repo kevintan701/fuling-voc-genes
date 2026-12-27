@@ -7,11 +7,11 @@ genes behind its nematicidal volatiles.
 
 ## Status
 
-*Last updated 26 December 2026.*
+*Last updated 27 December 2026.*
 
 | Workstream | State |
 | --- | --- |
-| Research plan | Draft 0.3, under discussion with the collaborating group |
+| Research plan | Draft 0.4, under discussion with the collaborating group |
 | Literature base | Template papers and pathway literature reviewed; each source's reading depth is recorded on the site |
 | Bioassay statistics (S1 dose-response, S2 time course) | Models pre-specified and implemented, including a survival-model sensitivity analysis for S2; verified on simulated data; awaiting raw counts |
 | Re-analysis of published data | Decline of nematode density in inoculated logs (Tan et al. 2025, Table 1): exploratory summary in [`results/tan2025_wood_decline.md`](results/tan2025_wood_decline.md) |

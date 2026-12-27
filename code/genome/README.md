@@ -21,8 +21,9 @@ came from:
 ```
 
 downloads the sequences to `data/reference/query_proteins.faa` and writes a
-report. Last run on 26 December 2026: all 12 returned the expected protein;
-their lengths are recorded in the table as `length_aa`. Each returned record is checked against the organism or gene name the
+report. Last run on 26 December 2026: the 12 sequences then listed all returned
+the expected protein; their lengths are recorded in the table as `length_aa`.
+AbLDS1 and AbLDS2 were added afterwards and have not been fetched yet. Each returned record is checked against the organism or gene name the
 table expects; a `MISMATCH` means the accession is wrong and must be corrected
 before use.
 
@@ -31,8 +32,9 @@ before use.
 These steps have no verified sequence to search with and need a decision or
 more reading first:
 
-- matsutake LOX-1, -2, -3 and HPL (protein lengths are published; accessions
-  still to be taken from the paper)
+- matsutake LOX-1, -2, -3 and HPL (protein lengths are published, 1,052, 1,110,
+  1,284 and 519 amino acids, but the paper's text gives no accessions; they
+  have to be found in its supplement or in GenBank)
 - the *Cantharellus* FAD2 desaturase and acetylenase (low priority: the
   polyacetylene route is not active against the pinewood nematode)
 - alcohol and short-chain dehydrogenases (too many family members; to be

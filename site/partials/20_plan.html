@@ -40,6 +40,7 @@
 <li><a href="#plan-approach">{{技术路线||Approach}}</a></li>
 <li><a href="#plan-design">{{实验设计建议||Study design}}</a></li>
 <li><a href="#plan-stats">{{统计分析计划||Statistical plan}}</a></li>
+<li><a href="#plan-outcomes">{{预期成果||Expected outcomes}}</a></li>
 <li><a href="#plan-roles">{{分工||Roles}}</a></li>
 <li><a href="#plan-deliverables">{{交付物与时间||Deliverables}}</a></li>
 <li><a href="#plan-data">{{数据、代码与署名||Data and credit}}</a></li>
@@ -49,7 +50,7 @@
 <div>
 <header class="doc-head">
 <h1>{{研究计划书||Research plan}}</h1>
-<p><span class="stamp">{{草案 0.3||Draft 0.3}}</span>{{供合作各方讨论，尚未定稿。2026 年 12 月 26 日。本版确认了测序菌株，并写明生测分析的模型已在看到原始数据之前定稿。||For discussion among collaborators; not final. 26 December 2026. This version records the sequenced strain and states that the bioassay models were fixed before any raw data were seen.}}</p>
+<p><span class="stamp">{{草案 0.4||Draft 0.4}}</span>{{供合作各方讨论，尚未定稿。2026 年 12 月 27 日。本版新增预期成果一节，并补入通读关键论文后的修正。||For discussion among collaborators; not final. 27 December 2026. This version adds a section on expected outcomes and corrections made after reading the key papers.}}</p>
 </header>
 
 <section class="sec" id="plan-summary">
@@ -175,6 +176,22 @@
 </div>
 <div class="prose" style="margin-top:18px"><p>{{软件：以 Python 为主（PyMC 分层模型），R 只用于一个对照脚本（drc 和 glmmTMB），两种独立实现的结果并排比较。所有分析固定随机种子、锁定软件版本，代码入库。哪些分析是事先指定的、哪些是探索性的，在结果中分别标注。||Software: Python is the main language (hierarchical models in PyMC); R serves one cross-check script (drc and glmmTMB), and the two independent implementations are compared side by side. Every analysis fixes its random seed and locks software versions, and the code is in the repository. Results state which analyses were pre-specified and which exploratory.}}</p>
 <p>{{进度（2026 年 12 月 26 日）：S1 和 S2 的模型、先验和合格标准已写入代码库的 <code>code/README.md</code>，早于任何原始数据。S2 另有一项敏感性分析：把同一批计数当作区间删失的生存数据，由对照组估计本底死亡，再给出处理本身造成的半数致死时间。代码只在模拟数据上测试过，用来确认能把设定的参数估回来；模拟数据不构成任何结果。||Status (26 December 2026): the S1 and S2 models, their priors and the acceptance criteria are written down in <code>code/README.md</code> in the repository, ahead of any raw data. S2 also has a sensitivity analysis that treats the same counts as interval-censored survival data, estimates background mortality from the controls and reports the median lethal time attributable to the treatment itself. The code has been tested on simulated data only, to confirm that known parameters are recovered; simulated data are not results.}}</p></div>
+</section>
+
+<section class="sec" id="plan-outcomes">
+<h2>{{预期成果||Expected outcomes}}</h2>
+<p class="sub">{{按把握大小分三档。前两档只需要现有数据和基因组；第三档取决于是否开展新实验。||In three tiers by how sure they are. The first two need only existing data and the genome; the third depends on new experiments.}}</p>
+<div class="tablewrap"><table>
+<tr><th>{{档次||Tier}}</th><th>{{成果||Outcome}}</th><th>{{需要什么||What it needs}}</th></tr>
+<tr><td>{{有把握||Confident}}</td><td>{{五个化合物的效力及其不确定度的重新估计：带置信区间的 LC50、相对效力比、半数致死时间||Re-estimated potency of the five compounds with its uncertainty: LC50 values with intervals, relative potency ratios, median lethal time}}</td><td>{{已有生测的原始计数||Raw counts from the existing bioassays}}</td></tr>
+<tr><td>{{有把握||Confident}}</td><td>{{基因组质量与注释报告；antiSMASH 基线；每个酶家族的候选基因表和系统发育树||Genome quality and annotation report; antiSMASH baseline; candidate table and phylogeny for each enzyme family}}</td><td>{{基因组组装与注释||Genome assembly and annotation}}</td></tr>
+<tr><td>{{较有把握||Likely}}</td><td>{{与已发表茯苓基因组及近缘种的比较：这些基因家族在茯苓中是否扩张，是否有菌株特有的拷贝||Comparison with published Fuling genomes and relatives: whether these families are expanded in Fuling and whether strain-specific copies exist}}</td><td>{{基因组；公开的参考基因组||The genome; public reference genomes}}</td></tr>
+<tr><td>{{较有把握||Likely}}</td><td>{{按证据强弱分级的候选基因清单，以及每个一级候选对应的验证实验设计||A candidate list tiered by strength of evidence, with a validation design for each top-tier candidate}}</td><td>{{以上各项||The items above}}</td></tr>
+<tr><td>{{取决于实验||Depends on experiments}}</td><td>{{哪些候选基因的表达随挥发物产量变化；菌丝受损是否触发挥发物释放||Which candidates change expression with volatile output; whether damage to the mycelium triggers release}}</td><td>{{转录组，配套的挥发物测定||RNA-seq with matched volatile measurements}}</td></tr>
+<tr><td>{{取决于实验||Depends on experiments}}</td><td>{{各成分对总毒力的实际贡献；是否存在协同||The actual contribution of each compound to total toxicity; whether there is synergy}}</td><td>{{顶空定量和混合物生测||Headspace quantification and mixture bioassays}}</td></tr>
+<tr><td>{{取决于实验||Depends on experiments}}</td><td>{{某个基因确实负责某个化合物的直接证据||Direct evidence that a given gene makes a given compound}}</td><td>{{异源表达或基因敲除||Heterologous expression or gene knock-out}}</td></tr>
+</table></div>
+<div class="note">{{只靠基因组和现有数据，能得到的是"有依据的候选基因"，不是"已证明的功能"。这一点需要在立项和写作时讲清楚。||From the genome and existing data alone the result is a set of well-supported candidates, not proven functions. This needs to be stated plainly in any proposal and in the paper.}}</div>
 </section>
 
 <section class="sec" id="plan-roles">
