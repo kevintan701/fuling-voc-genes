@@ -1,8 +1,4 @@
 # papers and the team's own unpublished documents are not ours to redistribute
-references/papers/*
-!references/papers/.gitkeep
-references/*.docx
-references/*.doc
 
 # earlier single-file version of the site, kept on disk only
 _superseded/
@@ -40,3 +36,14 @@ code/r/.Rhistory
 .DS_Store
 .vscode/*
 !.vscode/settings.json
+
+# Anything shared by collaborators stays local: raw data, sequencing reports,
+# unpublished manuscript material. Only the curated files below are tracked.
+references/*
+!references/README.md
+!references/sources.tsv
+!references/notes/
+!references/notes/**
+!references/papers/
+references/papers/*
+!references/papers/.gitkeep
